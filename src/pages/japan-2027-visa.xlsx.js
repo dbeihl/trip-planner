@@ -19,7 +19,7 @@ export function GET() {
     ["Date", "Activity Plan", "Contact", "Accommodation"].map((label) => cell(label, 4)),
     ...days.map((day) => [
       cell(dateFormat.format(new Date(day.date)), 3),
-      cell(`${day.area}: ${day.anchors.join(". ")}.`, 3),
+      cell(day.visaActivity || `Sightseeing in ${day.area}, Tokyo.`, 3),
       cell("", 3),
       cell(day.date === lastDate ? "Departure" : "", 3),
     ]),

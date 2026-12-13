@@ -8,7 +8,7 @@ const trips = Object.entries(modules)
   .map(([path, mod]) => {
     const slug = path.split("/").pop().replace(/\.js$/, "");
     const hub = (mod.default && mod.default.meta && mod.default.meta.hub) || null;
-    return hub ? { slug, ...hub } : null;
+    return hub ? { slug, draft: path.includes("/drafts/"), ...hub } : null;
   })
   .filter(Boolean)
   .sort((a, b) => (a.order || 99) - (b.order || 99));
@@ -268,7 +268,7 @@ const trips = Object.entries(modules)
               <h2 class="trip-title">{t.emoji} {t.title}</h2>
               <p class="trip-meta">{t.meta}</p>
               <p class="trip-desc">{t.blurb}</p>
-              <div class="go">Open the {t.go} planner →</div>
+              <div class="go">{t.draft ? `Review ${t.go}` : `Open the ${t.go} planner`} →</div>
             </a>
           ))
         }

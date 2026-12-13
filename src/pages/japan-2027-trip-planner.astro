@@ -1,11 +1,11 @@
 ---
 import "../styles/planner.css";
-import { arrivals, days, lodging, season, travelFood, visa } from "../data/drafts/japan-2027.js";
+import MealTable from "../components/MealTable.astro";
+import { arrivals, days, lodging, season, travelDays, travelFood, visa } from "../data/drafts/japan-2027.js";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC", weekday: "short", month: "short", day: "numeric",
 });
-const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
 ---
 
 <html lang="en">
@@ -26,6 +26,9 @@ const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
         <span class="star" aria-hidden="true">✦</span> Trip Planner
       </a>
       <a class="calendar" href="calendar.html">Trip calendar</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light or dark mode">
+        <span aria-hidden="true">☾</span>
+      </button>
     </header>
 
     <main>
@@ -35,31 +38,27 @@ const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
         <p>Tokyo at one area a day, with a full day each in Hakone and Tokyo Disneyland.</p>
         <nav aria-label="Trip sections">
           <a href="#arrivals">Arrivals</a>
-          <a href="#days">Day-by-day</a>
           <a href="#lodging">Lodging</a>
           <a href="#visa">Visa itinerary</a>
+          <a href="#days">Day-by-day</a>
+          <a href="#flight-meals">Flight-day meals</a>
         </nav>
       </header>
 
       <section id="arrivals" aria-labelledby="arrivals-title">
         <h2 id="arrivals-title">Getting to Haneda</h2>
-        <p class="comparison-hint">Scroll the table for travel times and immigration details.</p>
-        <div class="comparison" role="region" aria-label="Arrival options table" tabindex="0">
-          <table class="arrival-table">
-            <thead>
-              <tr><th scope="col">Route</th><th scope="col">Cost for two</th><th scope="col">Travel time</th><th scope="col">After landing</th></tr>
-            </thead>
-            <tbody>
-              {arrivals.options.map((option) => (
-                <tr>
-                  <th scope="row"><strong>{option.title}</strong><small>{option.routing}</small></th>
-                  <td><strong>{option.cost}</strong><small>{option.breakdown}</small></td>
-                  <td>{option.time}</td>
-                  <td>{option.immigration}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div class="comparison">
+          {arrivals.options.map((option) => (
+            <article class="arrival">
+              <h3>{option.title}</h3>
+              <dl>
+                <div><dt>Estimated cost for two</dt><dd><strong>{option.cost}</strong><small>{option.breakdown}</small></dd></div>
+                <div><dt>Route</dt><dd>{option.routing}</dd></div>
+                <div><dt>Travel time</dt><dd>{option.time}</dd></div>
+                <div><dt>After landing</dt><dd>{option.immigration}</dd></div>
+              </dl>
+            </article>
+          ))}
         </div>
         {arrivals.notes.map((note) => <p>{note}</p>)}
         <p class="sources">{arrivals.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
@@ -88,10 +87,7 @@ const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
         <p>{season.disney}</p>
         <p class="sources">{season.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
         <p>Eat something within four waking hours. Carry a backup and switch to it if the queue will push the next meal past four hours. Meal times are targets. Verify venue hours and reservations for your date.</p>
-        <details class="travel-food">
-          <summary>Food plan for flights and connections</summary>
-          {travelFood.map((note) => <p>{note}</p>)}
-        </details>
+        <p><a href="#flight-meals">See food stops for positioning, flights and connections.</a></p>
         <nav aria-label="Jump to a day" class="day-links">
           {days.map((day) => (
             <a href={`#day-${day.date}`}>
@@ -110,25 +106,51 @@ const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
             <ul>{day.anchors.map((anchor) => <li>{anchor}</li>)}</ul>
             {day.confirmShrine && <p class="shrine">Shrine to confirm</p>}
             {day.note && <p>{day.note}</p>}
-            <table class="meal-table" aria-label={`Meals for ${day.area}`}>
-              <thead>
-                <tr><th scope="col">Meal</th><th scope="col">First choice</th><th scope="col">Backup</th></tr>
-              </thead>
-              <tbody>
-                {day.meals.map((meal, i) => (
-                  <tr>
-                    <th scope="row">{mealLabels[i]}<small>{day.times[i]}</small></th>
-                    <td><strong>{meal.name}</strong><small>{meal.hours} · {meal.booking}</small></td>
-                    <td>{meal.backup}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <MealTable label={`Meals for ${day.area}`} meals={day.meals} times={day.times} />
             {day.sources && <p class="sources">{day.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>}
           </article>
         ))}
       </section>
+      <section id="flight-meals" aria-labelledby="flight-meals-title">
+        <h2 id="flight-meals-title">Flight-day meals</h2>
+        {travelFood.map((note) => <p>{note}</p>)}
+        <p class="sources">
+          <a href="https://www.ind.com/dining-shopping-services/dining/starbucks">IND airport Starbucks</a>
+          <a href="https://www.mspairport.com/airport/eat-shop-relax">MSP dining directory</a>
+          <a href="https://betternaia.com/dining/jollibee-t1-departures-lobby">Manila T1 Jollibee</a>
+          <a href="https://tokyo-haneda.com/en/shop_and_dine/">Haneda dining directory</a>
+        </p>
+        {travelDays.map(({ date, title, note, meals, times }) => (
+          <article>
+            <header>
+              <time class="eyebrow" datetime={date}>{dateFormat.format(new Date(date))}</time>
+              <h3>{title}</h3>
+            </header>
+            <p>{note}</p>
+            <MealTable label={`Meals for ${title}`} meals={meals} times={times} />
+          </article>
+        ))}
+      </section>
     </main>
+    <script>
+      const root = document.documentElement;
+      const toggle = document.querySelector("#themeToggle");
+      const icon = toggle.querySelector("span");
+      const preference = matchMedia("(prefers-color-scheme: dark)");
+      const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : preference.matches;
+      const paint = () => {
+        const dark = isDark();
+        icon.textContent = dark ? "☀" : "☾";
+        toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      };
+      toggle.addEventListener("click", () => {
+        root.dataset.theme = isDark() ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+        paint();
+      });
+      preference.addEventListener("change", paint);
+      paint();
+    </script>
   </body>
 </html>
 
@@ -154,29 +176,13 @@ const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
   .sources { font-size: .85rem; margin-top: 1rem; }
   section { margin-top: 2.5rem; }
   section, article { scroll-margin-top: 4.5rem; }
-  .comparison { overflow-x: auto; }
-  .comparison-hint { display: none; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--paper-raised);
-    font-size: .9rem;
-  }
-  .arrival-table { min-width: 41rem; }
-  th, td {
-    vertical-align: top;
-    text-align: left;
-    padding: .7rem .8rem;
-    border-bottom: 1px solid var(--line);
-    overflow-wrap: anywhere;
-  }
-  thead th { background: var(--indigo-wash); color: var(--indigo-deep); }
-  tbody tr:last-child > * { border-bottom: 0; }
-  tbody th { font-weight: 500; }
-  small { display: block; color: var(--ink-soft); margin-top: .2rem; }
-  .arrival-table :is(th, td):first-child { width: 34%; }
-  .arrival-table :is(th, td):nth-child(2) { width: 23%; }
-  .arrival-table :is(th, td):nth-child(3) { width: 17%; }
+  .comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .arrival { margin: 0; }
+  .arrival dl, .arrival dd { margin: 0; }
+  .arrival dl { display: grid; gap: .7rem; }
+  .arrival dt { color: var(--indigo-deep); font-size: .85rem; font-weight: 650; }
+  .arrival dd { font-size: .9rem; }
+  .arrival small { display: block; color: var(--ink-soft); }
   .button {
     display: inline-block;
     padding: .45rem .75rem;
@@ -184,8 +190,6 @@ const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
     border-radius: .25rem;
     font-weight: 650;
   }
-  .travel-food { padding: .65rem .8rem; background: var(--paper-raised); }
-  summary { cursor: pointer; color: var(--indigo); font-weight: 650; }
   .day-links {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
@@ -204,20 +208,12 @@ const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
     margin: 1rem 0;
   }
   .shrine { color: var(--shu); font-size: .85rem; }
-  .meal-table { margin-top: .8rem; }
-  .meal-table :is(th, td):first-child { width: 20%; }
-  .meal-table :is(th, td):last-child { width: 33%; }
-  @media (max-width: 35rem) {
-    .meal-table { font-size: .8rem; }
-    .meal-table :is(th, td) { padding: .45rem .28rem; }
-  }
   @media (max-width: 45rem) {
-    .comparison-hint { display: block; font-size: .85rem; color: var(--ink-soft); }
+    .comparison { grid-template-columns: 1fr; }
   }
   @media print {
     .site-nav, nav { display: none; }
     main { padding: 0; }
-    .arrival-table { min-width: 0; }
     article { break-inside: avoid; }
   }
 </style>

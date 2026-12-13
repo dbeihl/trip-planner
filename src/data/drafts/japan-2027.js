@@ -45,7 +45,7 @@ export const arrivals = {
 
 export const lodging = {
   title: "Two nights to place",
-  property: "APA’s map record 722 points to Hotel Japan Shiga in Shiga Kogen, Nagano. Confirm that the booking search resolves to the same property before relying on it. It is outside Tokyo, so the Tokyo base is still open.",
+  property: "APA’s map record 722 points to Hotel Japan Shiga in Shiga Kogen, Nagano. Confirm that the booking search resolves to the same property before relying on it. The draft assumes a Kamata base for its Keikyu access to Haneda and its dinner options near the station. The Tokyo hotel is still open.",
   gaps: "March 25 check-in for 14 nights means April 8 checkout. April 8 and 9 need lodging before the April 10 departure.",
   options: [
     "Stay in Tokyo for all 16 nights and visit Hakone on April 8 as a day trip.",
@@ -82,9 +82,8 @@ export const season = {
 };
 
 export const travelFood = [
-  "Before outbound check-in, pack one shelf-stable snack per four waking hours plus one spare. Eat at the origin, during the connection and on the long-haul segment. Use a snack about three hours after each meal if the next service is still an hour away. For separate tickets, replenish supplies before changing terminals.",
-  "For the PAL route, eat before the 02:55 departure, have a snack by 05:30 PHT and breakfast around 08:00 PHT, then use the onboard meal by noon PHT or your packed backup. On the Delta route, eat before IND departure, use MSP for a connection meal and set a three-hour snack reminder after each onboard meal. Eat a packed snack before joining the HND queue if the last meal was three hours ago.",
-  "For Manila or Davao positioning and both flights home, use the same four-hour clock from first check-in to the destination. Carry sealed snacks that comply with security and destination rules. On April 10, move the airport meal slots earlier if a flight requires it.",
+  "Pick the cards for your routing. Clock times are local, and meal times for unbooked legs and cabin service are planning estimates. Moving the departure date moves its meal card too.",
+  "Set a three-hour timer after each meal or snack. While awake, eat the planned meal or use a packed backup when the timer goes off. Carry one shelf-stable serving per four hours of travel plus one spare. Restock on connections and follow security and destination food rules.",
 ];
 
 const walkIn = "Walk in";
@@ -97,13 +96,87 @@ function day(date, area, anchors, meals, options = {}) {
   return { date, area, anchors, meals, times: mealsAt, confirmShrine: true, ...options };
 }
 
+const inFlight = "In flight, timing estimated";
+const indyBreakfast = meal("Starbucks at Indianapolis airport", "Target before 06:00 EDT", packed);
+const manilaMeal = meal("Jollibee in Manila T1 departures", "24 hours", packed);
+const davaoMeal = meal("Jollibee Lanang, Davao", "Confirm branch hours before leaving", packed);
+const cabinMeal = (name) => meal(name, inFlight, packed, "No reservation for standard service");
+const carryOnSnack = meal("Packed crackers and trail mix", "Anytime, including in flight", "Pack a second sealed snack · anytime", "No reservation");
+
+export const travelDays = [
+  {
+    date: "2027-03-22", title: "David · Start positioning to Davao (C)",
+    note: "Use this card if the US departure is on March 22. Move meals around the first flight and buy the lunch backup before boarding if the connection is short.",
+    times: ["06:00 EDT", "09:30 EDT", "13:00 EDT equivalent", "16:30 EDT equivalent"],
+    meals: [indyBreakfast, meal("Connection-airport deli sandwich", "Allow time before boarding, estimate", packed), carryOnSnack, cabinMeal("First long-haul meal or connection-airport rice bowl")],
+  },
+  {
+    date: "2027-03-23", title: "David · US to the Philippines (B or C)",
+    note: "Option B starts here. For C, follow the same intervals if already in flight. Use elapsed time over the Date Line, then reset to Philippine time after landing.",
+    times: ["Start of waking travel", "+3 hours", "+6 hours", "+9 hours"],
+    meals: [cabinMeal("Onboard breakfast or Indianapolis airport Starbucks before boarding"), cabinMeal("Onboard lunch or a connection-airport deli sandwich"), carryOnSnack, cabinMeal("Long-haul dinner tray")],
+  },
+  {
+    date: "2027-03-24", title: "David · Indianapolis and Minneapolis (A)",
+    note: "Breakfast at IND and lunch at MSP are before DL121. Use the packed snack three hours after lunch if the first tray runs late. Repeat every three waking hours until the pre-arrival meal.",
+    times: ["05:45 EDT", "08:30 CDT", "11:30 CDT", "14:30 CDT equivalent"],
+    meals: [indyBreakfast, meal("MSP T1 Angel Food Bakery sandwich", "04:40–21:00 Wednesday", "MSP T1 fresh-food vending · 24 hours"), carryOnSnack, cabinMeal("Delta DL121 meal tray")],
+  },
+  {
+    date: "2027-03-24", title: "David · Manila or Davao buffer (B or C)",
+    note: "For B use the Manila choices. For C use the Davao choices or your packed meal during the domestic hop. If still airborne at a slot, use cabin service or the packed backup.",
+    times: ["08:00 PHT", "11:30 PHT", "15:00 PHT", "18:30 PHT"],
+    meals: [cabinMeal("Pre-arrival breakfast or hotel breakfast after landing"), meal("Jollibee Manila T1 or Davao Lanang", "MNL 24 hours, DVO branch hours to verify", packed), carryOnSnack, meal("Positioning hotel dinner near Manila airport or in Davao", "17:30–21:00 estimate", "Jollibee Manila T1 · 24 hours, or packed dinner in Davao")],
+  },
+  {
+    date: "2027-03-24", title: "Suzanne · Davao before the early departure",
+    note: "David joins this plan in C after reaching Davao. Eat a packed meal around 22:30 PHT before DVO check-in if awake. Keep another snack for 02:00 and one for the terminal transfer in Manila.",
+    times: ["09:00 PHT", "12:00 PHT", "15:30 PHT", "19:00 PHT"],
+    meals: [davaoMeal, meal("SM Lanang food hall lunch", "11:00–20:00 planning window", packed), meal("SM Lanang bakery pastry", "11:00–20:00 planning window", packed), davaoMeal],
+  },
+  {
+    date: "2027-03-25", title: "David · Delta arrival at Haneda (A)",
+    note: "Use Japan time for these slots. If cabin service comes earlier, move the next packed snack forward too. Eat at the gate, in the terminal or before transfer when the queue disrupts a slot.",
+    times: ["08:30 JST", "12:00 JST", "15:00 JST", "18:30 JST"],
+    meals: [cabinMeal("Delta DL121 pre-arrival breakfast or packed oats"), carryOnSnack, meal("Air Lawson in Haneda T3’s entrance plaza", "24 hours", packed), meal("Nihao Honten in Kamata", "17:00–22:00 planning window", "Kamata Station food hall bento · through 20:00 estimate")],
+  },
+  {
+    date: "2027-03-25", title: "Suzanne and David on B/C · PAL arrival at Haneda",
+    note: "Suzanne starts with PR2822 from Davao, joined by David in C. In B, David meets her at Manila. Eat around 02:00 PHT before the Davao flight if awake and use another packed snack by 05:30 PHT during the Manila transfer.",
+    times: ["08:00 PHT", "11:30 PHT", "15:00 JST", "18:30 JST"],
+    meals: [manilaMeal, cabinMeal("PR422 meal tray"), meal("Air Lawson in Haneda T3’s entrance plaza", "24 hours", packed), meal("Nihao Honten in Kamata", "17:00–22:00 planning window", "Kamata Station food hall bento · through 20:00 estimate")],
+  },
+  {
+    date: "2027-04-10", title: "David · Haneda to Indianapolis",
+    note: "Routing and departure time are open. Use an MSP food stop if connecting there. After lunch, repeat the three-hour timer through boarding, flight meals and the connection even when the local calendar repeats.",
+    times: ["09:00 JST", "12:00 JST", "+3 hours", "+6 hours"],
+    meals: [meal("Yoshinoya at Haneda T3 before security", "24 hours", "Air Lawson Haneda T3 · 24 hours"), meal("Haneda T3 Sky Kitchen lunch", "24 hours at select counters", packed), carryOnSnack, cabinMeal("First onboard dinner, or MSP T1 food court if already landed")],
+  },
+  {
+    date: "2027-04-10", title: "Suzanne · Haneda to Manila",
+    note: "These slots assume an afternoon departure and evening Manila arrival. Eat the onboard meal or a packed snack by 17:30 JST, then eat again by 22:30 PHT if connecting straight to Davao. Shift the slots around the confirmed flight.",
+    times: ["09:00 JST", "12:00 JST", "15:00 JST", "19:30 PHT"],
+    meals: [meal("Yoshinoya at Haneda T3 before security", "24 hours", "Air Lawson Haneda T3 · 24 hours"), meal("Haneda T3 Sky Kitchen lunch", "24 hours at select counters", packed), meal("Café & Books at Haneda T3 or a packed boarding snack", "07:30–21:30 for the café", packed), manilaMeal],
+  },
+  {
+    date: "2027-04-11", title: "Suzanne · Manila to Davao if the connection lands next day",
+    note: "For an overnight connection, have a packed bite around 01:30 PHT if awake and the previous snack was around 22:30. If you fly home April 10, use the same meal choices that evening.",
+    times: ["08:00 PHT", "11:30 PHT", "15:00 PHT", "18:30 PHT"],
+    meals: [davaoMeal, meal("SM Lanang food hall lunch", "11:00–20:00 planning window", packed), meal("SM Lanang bakery pastry", "11:00–20:00 planning window", packed), davaoMeal],
+  },
+];
+
 export const days = [
   day("2027-03-25", "Arrival and Kamata", ["Meet after Haneda arrivals, then check in", "Gyoza dinner near Kamata Station if energy allows"], [
     meal("Manila gate café or Delta pre-arrival meal", "Around 08:00 PHT on PAL, carrier service on Delta", packed),
     meal("PR422 onboard meal or a packed lunch on Delta", "Aim for 11:30 PHT on PAL or 12:00 JST on Delta", packed),
     meal("Air Lawson in Haneda T3’s entrance plaza", "24 hours", packed),
     meal("Nihao Honten gyoza, Kamata", "17:00–22:00 planning window", "Kamata Station food hall bento · through 20:00"),
-  ], { times: ["08:00 PHT / in flight", "11:30 PHT / 12:00 JST", "15:00 JST", "18:30 JST"], confirmShrine: false }),
+  ], {
+    times: ["08:00 PHT / in flight", "11:30 PHT / 12:00 JST", "15:00 JST", "18:30 JST"],
+    confirmShrine: false,
+    visaActivity: "Arrive in Japan at Haneda Airport. Travel to Tokyo accommodation.",
+  }),
   day("2027-03-26", "Shinjuku", ["Shinjuku Gyoen for spring blossoms", "Tokyo Metropolitan Government Building observatory"], [
     meal("Sarabeth’s Lumine Shinjuku", "09:00–22:00", "Shinjuku Station bakery · 08:00–19:00 estimate"),
     meal("Fūunji tsukemen", "11:00–15:00", "Shinjuku Takashimaya food hall bento · 10:30–19:30 estimate"),
@@ -164,18 +237,29 @@ export const days = [
     meal("Baikatei wagashi", "10:00–18:00 planning window", "Kagurazaka Saryo sweets · through 18:00 estimate"),
     meal("Canal Cafe Restaurant Side", "Dinner from 17:00 Sunday", "Iidabashi Ramla restaurants · through 20:00 estimate", "Reservation advised"),
   ]),
-  day("2027-04-05", "Daikanyama", ["Daikanyama T-Site and bookstores", "Log Road courtyard and shops"], [
-    meal("IVY PLACE breakfast", "08:00–11:30, last order 10:45", "T-Site Starbucks · 08:00–21:00 estimate", "Reservation advised"),
-    meal("Spring Valley Brewery Tokyo on Log Road", "11:30–15:00 lunch window", "Garden House Crafts sandwiches · until 17:00 estimate"),
-    meal("Garden House Crafts at Log Road", "09:00–17:00 planning window", "T-Site Starbucks · 08:00–21:00 estimate"),
-    meal("Hacienda del Cielo tacos", "17:00–21:00 planning window", "Spring Valley Brewery dinner · after 17:00 estimate", "Reservation advised"),
-  ]),
+  day("2027-04-05", "Odaiba", ["Odaiba Marine Park waterfront and cherry trees", "Symbol Promenade Park and the DiverCity plaza"], [
+    meal("Eggs ’n Things Odaiba", "09:00–22:00", "Aqua City Odaiba Starbucks · 09:00–20:00 estimate"),
+    meal("Tokyo Gourmet Stadium food court at DiverCity", "11:00–21:00 weekday food court", "Aqua City restaurant floors · 11:00–20:00 estimate"),
+    meal("Gong cha at DiverCity", "11:00–20:00 planning window", "DiverCity food court dessert counters · 11:00–21:00"),
+    meal("DiverCity restaurant floors for a set dinner", "11:00–22:00 weekday restaurant zone", "Tokyo Gourmet Stadium · through 21:00"),
+  ], {
+    sources: [
+      ["Odaiba hanami route", "https://www.tokyo-odaiba.net/en/course/hanami/"],
+      ["Eggs ’n Things Odaiba", "https://www.eggsnthingsjapan.com/odaiba/"],
+      ["DiverCity hours", "https://mitsui-shopping-park.com/en/divercity-tokyo/hour/index.html"],
+    ],
+  }),
   day("2027-04-06", "Tokyo Disneyland", ["Enchanted Tale of Beauty and the Beast if available", "One show or a leisurely circuit of the park"], [
-    meal("Sweetheart Cafe pastries in World Bazaar", "Target park opening", "Refreshment Corner · check opening in the app"),
-    meal("Hungry Bear Restaurant curry", "Target 11:30, confirm service in app", "Grandma Sara’s Kitchen · check mobile order time"),
-    meal("Ice Cream Cones in World Bazaar", "Target 15:00, confirm service in app", "Sweetheart Cafe pastry · check closing in the app"),
-    meal("Eastside Cafe pasta", "Target 18:30, confirm slot in app", "Plazma Ray’s Diner · check mobile order time", "Priority Seating advised"),
-  ], { times: ["09:00", "11:30", "15:00", "18:30"] }),
+    meal("Sweetheart Cafe pastries in World Bazaar", "09:30–19:00 estimate", "Refreshment Corner · 09:30–19:00 estimate"),
+    meal("Hungry Bear Restaurant curry", "10:30–19:00 estimate", "Grandma Sara’s Kitchen · 11:00–19:00 estimate, mobile order available", "Mobile order available"),
+    meal("Ice Cream Cones in World Bazaar", "11:00–18:00 estimate", "Sweetheart Cafe pastry · 09:30–19:00 estimate"),
+    meal("Eastside Cafe pasta", "11:00–20:00 estimate", "Plazma Ray’s Diner · 11:00–20:00 estimate, mobile order available", "Priority Seating advised"),
+  ], {
+    times: ["09:30", "11:30", "15:00", "18:30"],
+    confirmShrine: false,
+    note: "Confirm restaurant hours in the Disney app after entering. Have a breakfast snack before queuing at the entrance if you are up early.",
+    visaActivity: "Visit Tokyo Disneyland in Urayasu, Chiba.",
+  }),
   day("2027-04-07", "Shimokitazawa", ["BONUS TRACK bookshops and courtyards", "Vintage shops and the reload pedestrian stretch"], [
     meal("SIDEWALK COFFEE ROASTERS at reload", "08:00–18:00 planning window", "Shimokitazawa Station bakery · 08:00–19:00 estimate"),
     meal("Rojiura Curry SAMURAI. Shimokitazawa", "11:30–15:00 lunch window", "BONUS TRACK food shops · 12:00–18:00 estimate"),
@@ -186,15 +270,17 @@ export const days = [
     meal("Hakone Cafe bakery at Hakone-Yumoto Station", "10:00–17:00 on weekdays", "Packed breakfast on the train · anytime"),
     meal("Bella Foresta at the Hakone Open-Air Museum", "11:00–15:30 weekdays", "Ninotaira packed bento · pick up at Hakone-Yumoto before leaving"),
     meal("Cha no Chimoto sweets back in Hakone-Yumoto", "10:00–16:30 on weekdays", "Hakone Cafe pudding · until 17:00"),
-    meal("Kinosuke grilled fish in Hakone-Yumoto", "17:30–22:00 on Thursday, last order 21:30", "Hakone-Yumoto station-area convenience-store bento · buy by 18:00", "Reservation advised"),
+    meal("Kinosuke grilled fish in Hakone-Yumoto", "17:30–22:00 on Thursday, last order 21:30", "7-Eleven Hakone-Yumoto Ekimae bento · 24 hours", "Reservation advised"),
   ], {
     times: ["10:00", "12:30", "15:30", "18:30"],
     note: "Eat a packed breakfast by 08:00 if leaving early. For an overnight, a reserved ryokan dinner can replace Kinosuke. Confirm the last train if returning to Tokyo.",
+    visaActivity: "Visit Hakone-Yumoto and the Hakone Open-Air Museum in Hakone, Kanagawa.",
     sources: [
       ["Hakone Cafe", "https://www.hakonenavi.jp/spot/1254"],
       ["Bella Foresta", "https://www.hakone-oam.or.jp/en/restaurantsandshops/bellaforesta"],
       ["Cha no Chimoto", "https://www.hakonenavi.jp/spot/1280"],
       ["Kinosuke", "https://kinosuke.co.jp/index-en.html"],
+      ["7-Eleven Hakone-Yumoto Ekimae hours", "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000009757"],
     ],
   }),
   day("2027-04-09", "Shinagawa", ["Walk the old Tōkaidō in Kita-Shinagawa", "Shinagawa Intercity plaza and an early pack-up"], [
@@ -203,12 +289,16 @@ export const days = [
     meal("Deandeluca Shinagawa café", "08:00–20:00 planning window", "Shinagawa Station bakery sweets · through 19:00 estimate"),
     meal("Tsubame Grill Shinagawa Ekimae", "11:30–21:00 planning window", "ecute Shinagawa bento counters · through 20:00 estimate"),
   ]),
-  day("2027-04-10", "Haneda departure", ["Allow about three hours at the airport before an international departure"], [
+  day("2027-04-10", "Haneda departure", ["Check in for the international flights", "T3 observation deck before security if time allows"], [
     meal("Yoshinoya at Haneda T3, before security", "24 hours", "Air Lawson in Haneda T3’s entrance plaza · 24 hours"),
     meal("Haneda T3 Tokyo Sky Kitchen, after security", "24 hours at select counters", "Haneda T3 airside convenience shop · check airport hours"),
     meal("Café & Books at Haneda T3, after security", "07:30–21:30", packed),
     meal("Onboard dinner or Haneda T3 Sky Kitchen", "Carrier service or 24 hours at select counters", packed),
-  ], { confirmShrine: false, note: "Return flights and terminals are open. Shift the airport stops around check-in and keep packed food for connections or late service." }),
+  ], {
+    confirmShrine: false,
+    note: "Return flights and terminals are open. Allow about three hours at the airport and shift the meal times around check-in.",
+    visaActivity: "Depart Japan via Haneda Airport.",
+  }),
 ];
 
 export default {
@@ -218,7 +308,7 @@ export default {
       order: 1.1,
       emoji: "🌸",
       title: "Japan 2027",
-      meta: "Mar 25 – Apr 10 · Tokyo · Hakone · Tokyo Disneyland",
+      meta: "Draft · Mar 25 to Apr 10 · Tokyo · Hakone · Tokyo Disneyland",
       go: "Japan 2027",
       blurb: "Compare three arrivals at Haneda, then explore one area a day with meals and backups already penciled in.",
     },

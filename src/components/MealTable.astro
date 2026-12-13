@@ -1,0 +1,40 @@
+---
+const { label, meals, times } = Astro.props;
+const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
+---
+
+<table aria-label={label}>
+  <thead>
+    <tr><th scope="col">Meal</th><th scope="col">First choice</th><th scope="col">Backup</th></tr>
+  </thead>
+  <tbody>
+    {meals.map((meal, i) => (
+      <tr>
+        <th scope="row">{mealLabels[i]}<small>{times[i]}</small></th>
+        <td><strong>{meal.name}</strong><small>{meal.hours} · {meal.booking}</small></td>
+        <td>{meal.backup}<small>No reservation</small></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table { width: 100%; margin-top: .8rem; border-collapse: collapse; font-size: .9rem; }
+  th, td {
+    vertical-align: top;
+    text-align: left;
+    padding: .7rem .8rem;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  thead th { background: var(--indigo-wash); color: var(--indigo-deep); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody th { font-weight: 500; }
+  small { display: block; color: var(--ink-soft); margin-top: .2rem; }
+  :is(th, td):first-child { width: 20%; }
+  :is(th, td):last-child { width: 33%; }
+  @media (max-width: 35rem) {
+    table { font-size: .8rem; }
+    :is(th, td) { padding: .45rem .28rem; }
+  }
+</style>
