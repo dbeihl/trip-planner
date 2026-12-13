@@ -19,9 +19,7 @@ test("the hub opens the 2027 Japan draft with a complete food-first schedule", a
 
   const arrivals = page.getByRole("region", { name: "Getting to Haneda" });
   await expect(arrivals.getByRole("article")).toHaveCount(3);
-  await expect(arrivals).toContainText("25 minutes apart");
   await expect(arrivals).toContainText("separately");
-  await expect(arrivals).toContainText("PR422");
 
   const days = page.getByRole("region", { name: "Day-by-day plan" }).getByRole("article");
   await expect(days).toHaveCount(17);
@@ -55,6 +53,27 @@ test("lodging lists both Tokyo hotels for the full 16-night stay", async ({ page
   const mapNote = lodging.getByText(/APA map record 722 points to Hotel Japan Shiga/);
   await expect(mapNote).toBeVisible();
   await expect(mapNote).toContainText("Shiga Kogen, Nagano");
+});
+
+test("the Japan 2027 draft publishes routes and meal cues without flight schedules", async ({ page }) => {
+  await page.goto("/trip-planner/japan-2027-trip-planner.html");
+  const arrivals = page.getByRole("region", { name: "Getting to Haneda" });
+  for (const city of ["Davao", "Manila", "Haneda"]) {
+    await expect(arrivals).toContainText(city);
+  }
+
+  const flightMeals = page.getByRole("region", { name: "Flight-day meals" });
+  const days = page.getByRole("region", { name: "Day-by-day plan" }).getByRole("article");
+  const flightNumbers = /\b[A-Z]{2}[- ]?\d{2,4}\b/g;
+  const clockTimes = /\b(?:[01]?\d|2[0-3]):[0-5]\d\b/g;
+  const flightDetails = [arrivals, flightMeals, days.first(), days.last()];
+  for (const section of flightDetails) {
+    const text = await section.innerText();
+    expect(Array.from(text.matchAll(flightNumbers)).length, "published flight numbers").toBe(0);
+    expect(Array.from(text.matchAll(clockTimes)).length, "published travel clock times").toBe(0);
+  }
+  await expect(flightMeals).toContainText("Before departure");
+  await expect(flightMeals).toContainText("After landing");
 });
 
 test.describe("with service workers disabled", () => {
@@ -102,6 +121,8 @@ test("travel meal cards cover positioning and returns, and arrival outcomes fit 
 
 test("the 2027 calendar lists the spring Japan trip and opens the draft", async ({ page }) => {
   await page.goto("/trip-planner/calendar.html");
-  await page.getByRole("link", { name: /Japan 2027/ }).first().click();
+  const entry = page.getByTestId("calendar-legend-item").filter({ hasText: "Japan 2027" });
+  expect((await entry.innerText()).includes("Two travelers")).toBe(true);
+  await entry.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Japan 2027");
 });
