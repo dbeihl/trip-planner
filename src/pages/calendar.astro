@@ -6,7 +6,7 @@
 // slug → presentation (emoji, short label, planner href).
 const REGISTRY = {
   japan: { emoji: "🗼", label: "Japan", href: "japan-trip-planner.html" },
-  "japan-2027": { emoji: "🌸", label: "Japan 2027", href: "japan-2027-trip-planner.html", groupLabel: "Two travelers" },
+  "japan-2027": { emoji: "🌸", label: "Japan 2027", href: "japan-2027-trip-planner.html" },
   yellowstone: { emoji: "🏔️", label: "Yellowstone & Grand Teton", href: "yellowstone-trip-planner.html" },
   sw: { emoji: "🏜️", label: "Southwest Parks", href: "sw-trip-planner.html" },
   italy: { emoji: "🏛️", label: "Italy by Rail", href: "italy-trip-planner.html" },
@@ -26,12 +26,14 @@ const GROUPS = {
   all: { label: "Everyone", members: "David, Suzanne, Mike & Sherry", color: "#c2410c" },
   couple: { label: "David & Suzanne", members: "David & Suzanne", color: "#1d4ed8" },
   parents: { label: "Mike & Sherry", members: "Mike & Sherry", color: "#15803d" },
+  twoTravelers: { label: "Two travelers", members: "Two travelers", color: "#26456b" },
 };
-const GROUP_ORDER = ["all", "couple", "parents"];
+const GROUP_ORDER = ["all", "couple", "parents", "twoTravelers"];
 const FALLBACK_GROUP = { label: "Unassigned", members: "", color: "#26456b" };
 
 const TRIP_GROUP = {
   japan: "all",
+  "japan-2027": "twoTravelers",
   seoul: "all",
   thailand: "couple",
   yellowstone: "parents",
@@ -67,7 +69,7 @@ const trips = Object.entries(MODULES)
       depart: d.depart,
       nights: d.nights,
       group: TRIP_GROUP[slug] || null,
-      groupLabel: meta.groupLabel ?? grp.label,
+      groupLabel: grp.label,
       groupMembers: grp.members,
       color: grp.color,
     };
