@@ -44,18 +44,41 @@ export const arrivals = {
 };
 
 export const lodging = {
-  title: "Two nights to place",
-  property: "APA’s map record 722 points to Hotel Japan Shiga in Shiga Kogen, Nagano. Confirm that the booking search resolves to the same property before relying on it. The draft assumes a Kamata base for its Keikyu access to Haneda and its dinner options near the station. The Tokyo hotel is still open.",
-  gaps: "March 25 check-in for 14 nights means April 8 checkout. April 8 and 9 need lodging before the April 10 departure.",
+  stay: "Both options cover 16 nights in Tokyo, March 25 to April 10, 2027. No hotel has been chosen or booked. Hakone is a day trip on April 8.",
+  rates: "Rates seen December 13, 2026, for 2 adults in 1 room, room only. Rates may change. Totals include consumption tax and exclude Tokyo accommodation tax.",
+  base: "The day-by-day plan uses Kamata as its base. If you choose Takanawa, start from Sengakuji Station instead.",
   options: [
-    "Stay in Tokyo for all 16 nights and visit Hakone on April 8 as a day trip.",
-    "Book a Tokyo base through April 8, spend April 8 at a Hakone ryokan, and return to Tokyo or Shinagawa for April 9. Use luggage storage or forwarding if the properties can arrange it.",
-    "Spend April 8 at your Tokyo base and April 9 near the airport, with Hakone as a day trip.",
+    {
+      id: "apa-kamata",
+      name: "APA Hotel Keikyu Kamata-Ekimae",
+      room: "Queen Room · 160 cm bed · 18 m²",
+      total: "JPY 391,140",
+      plan: "The cheapest plan charges the card at booking.",
+      freeCancellationUntil: "March 24, 2027",
+      station: "Keikyu Kamata Station (west exit), 3-minute walk",
+      haneda: "8 minutes on a direct Keikyu train",
+      sources: [
+        ["Room and rates on Rakuten Travel", "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/182382"],
+        ["APA directions", "https://www3.apahotel.com/es/hotel/syutoken/tokyo/keikyukamata-ekimae/pamphlet/"],
+      ],
+    },
+    {
+      id: "tokyu-takanawa",
+      name: "Tokyu Stay Takanawa",
+      room: "Comfort Double · 160 cm bed · 18 m² · in-room washer-dryer",
+      total: "JPY 522,040",
+      plan: "Weekly plan",
+      freeCancellationUntil: "March 22, 2027",
+      station: "Sengakuji Station (exit A2), 1-minute walk. Takanawa Gateway Station, 5-minute walk.",
+      haneda: "About 25 minutes on a direct Keikyu train from Sengakuji",
+      sources: [
+        ["Tokyu Stay room details", "https://www.tokyustay.co.jp/hotel/TN/room/"],
+        ["Tokyu Stay rates", "https://reservation.tokyustay.co.jp/ja?areaId=239&hotelCode=76e72ffb6b831366ae0d1d251e5e53b2"],
+        ["Tokyu Stay directions", "https://www.tokyustay.co.jp/en/hotel/takanawa-shinagawa-tokyo/#access"],
+      ],
+    },
   ],
-  sources: [
-    ["APA map record 722", "https://map.apahotel.com/map/722"],
-    ["APA booking search from the notes", "https://www3.apahotel.com/search_result/?econ_hotel_id=722&book-checkin=2027-03-25&book-no-night=14&book-no-room=1&book-no-people=2&book-smoking=1"],
-  ],
+  mapRecord722: "https://map.apahotel.com/map/722",
 };
 
 export const visa = {
@@ -72,7 +95,7 @@ export const visa = {
 
 export const season = {
   notes: "Tokyo’s usual cherry blossom window falls in late March and early April. Go early for hanami at Sumida Park, Chidorigafuchi or the Meguro River. Spring break overlaps the trip’s first half. Expect longer park, attraction and lunch lines and budget for higher hotel rates. Bloom timing shifts with the weather.",
-  disney: "The draft puts Tokyo Disneyland on Tuesday, April 6. Disney lists 09:00–21:00 and ¥10,900 per adult, or ¥21,800 for two. April 9 is ¥8,900 per adult if you swap Shinagawa and Disney and the Hakone plans allow it. Tickets are date- and park-specific and normally go on sale two months ahead at 14:00 JST. Check February 6 for April 6 tickets. Use the Disney app for food queues during spring break.",
+  disney: "The draft puts Tokyo Disneyland on Tuesday, April 6. Disney lists 09:00–21:00 and ¥10,900 per adult, or ¥21,800 for two. April 9 is ¥8,900 per adult if you swap Shinagawa and Disney. Tickets are date- and park-specific and normally go on sale two months ahead at 14:00 JST. Check February 6 for April 6 tickets. Use the Disney app for food queues during spring break.",
   sources: [
     ["GO TOKYO cherry blossom guide", "https://www.gotokyo.org/en/story/guide/the-japanese-cherry-blossom-trees/index.html"],
     ["Disney April 2027 park calendar", "https://www.tokyodisneyresort.jp/en/tdl/monthly/calendar/202704/"],
@@ -273,7 +296,7 @@ export const days = [
     meal("Kinosuke grilled fish in Hakone-Yumoto", "17:30–22:00 on Thursday, last order 21:30", "7-Eleven Hakone-Yumoto Ekimae bento · 24 hours", "Reservation advised"),
   ], {
     times: ["10:00", "12:30", "15:30", "18:30"],
-    note: "Eat a packed breakfast by 08:00 if leaving early. For an overnight, a reserved ryokan dinner can replace Kinosuke. Confirm the last train if returning to Tokyo.",
+    note: "Eat a packed breakfast by 08:00 if leaving early. Confirm the last train back to Tokyo before dinner.",
     visaActivity: "Visit Hakone-Yumoto and the Hakone Open-Air Museum in Hakone, Kanagawa.",
     sources: [
       ["Hakone Cafe", "https://www.hakonenavi.jp/spot/1254"],

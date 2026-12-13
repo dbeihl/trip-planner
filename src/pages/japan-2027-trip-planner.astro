@@ -53,7 +53,7 @@ const visaDownload = `data:application/vnd.openxmlformats-officedocument.spreads
         <h2 id="arrivals-title">Getting to Haneda</h2>
         <div class="comparison">
           {arrivals.options.map((option) => (
-            <article class="arrival">
+            <article>
               <h3>{option.title}</h3>
               <dl>
                 <div><dt>Estimated cost for two</dt><dd><strong>{option.cost}</strong><small>{option.breakdown}</small></dd></div>
@@ -69,11 +69,26 @@ const visaDownload = `data:application/vnd.openxmlformats-officedocument.spreads
       </section>
 
       <section id="lodging" aria-labelledby="lodging-title">
-        <h2 id="lodging-title">{lodging.title}</h2>
-        <p>{lodging.property}</p>
-        <p>{lodging.gaps}</p>
-        <ul>{lodging.options.map((option) => <li>{option}</li>)}</ul>
-        <p class="sources">{lodging.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+        <h2 id="lodging-title">Tokyo lodging</h2>
+        <p>{lodging.stay}</p>
+        <p>{lodging.rates}</p>
+        <div class="comparison hotel-comparison">
+          {lodging.options.map((hotel) => (
+            <article aria-labelledby={hotel.id}>
+              <h3 id={hotel.id}>{hotel.name}</h3>
+              <dl>
+                <div><dt>Room</dt><dd>{hotel.room}</dd></div>
+                <div><dt>16-night total</dt><dd><strong>{hotel.total}</strong><small>{hotel.plan}</small></dd></div>
+                <div><dt>Free cancellation until</dt><dd>{hotel.freeCancellationUntil}</dd></div>
+                <div><dt>Nearby stations</dt><dd>{hotel.station}</dd></div>
+                <div><dt>Haneda Airport</dt><dd>{hotel.haneda}</dd></div>
+              </dl>
+              <p class="sources">{hotel.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+            </article>
+          ))}
+        </div>
+        <p>{lodging.base}</p>
+        <p><a href={lodging.mapRecord722}>APA map record 722</a> points to Hotel Japan Shiga, a ski hotel in Shiga Kogen, Nagano, outside Tokyo.</p>
       </section>
 
       <section id="visa" aria-labelledby="visa-title">
@@ -181,12 +196,12 @@ const visaDownload = `data:application/vnd.openxmlformats-officedocument.spreads
   section { margin-top: 2.5rem; }
   section, article { scroll-margin-top: 4.5rem; }
   .comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
-  .arrival { margin: 0; }
-  .arrival dl, .arrival dd { margin: 0; }
-  .arrival dl { display: grid; gap: .7rem; }
-  .arrival dt { color: var(--indigo-deep); font-size: .85rem; font-weight: 650; }
-  .arrival dd { font-size: .9rem; }
-  .arrival small { display: block; color: var(--ink-soft); }
+  .hotel-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison article, .comparison dl, .comparison dd { margin: 0; }
+  .comparison dl { display: grid; gap: .7rem; }
+  .comparison dt { color: var(--indigo-deep); font-size: .85rem; font-weight: 650; }
+  .comparison dd { font-size: .9rem; }
+  .comparison small { display: block; color: var(--ink-soft); }
   .button {
     display: inline-block;
     padding: .45rem .75rem;
