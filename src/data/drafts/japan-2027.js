@@ -178,7 +178,7 @@ export const travelDays = [
     date: "2027-04-11", title: "Manila to Davao if the connection lands next day",
     note: "For an overnight connection, eat a packed snack if you are still awake three hours after the previous meal. Use the same choices if you fly home April 10.",
     times: ["Before departure", "After landing", "Between meals", "After the transfer"],
-    meals: [davaoMeal, meal("SM Lanang food hall lunch", "Check food hall hours", packed), meal("SM Lanang bakery pastry", "Check bakery hours", packed), davaoMeal],
+    meals: [manilaMeal, meal("SM Lanang food hall lunch", "Check food hall hours", packed), meal("SM Lanang bakery pastry", "Check bakery hours", packed), davaoMeal],
   },
 ];
 
