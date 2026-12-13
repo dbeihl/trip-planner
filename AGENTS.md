@@ -16,9 +16,9 @@ The site is an **Astro project**: one shared engine + per-trip data modules, bui
 - `src/styles/planner.css` — all planner styles (imported by the layout; Astro bundles it).
 - `src/scripts/engine.js` — the ONE copy of the vanilla-JS engine, a real ES module (reads `window.TRIP`; functions are module-scoped, not globals; `window.__state` is still exposed).
 - `src/scripts/xlsx.js` — the dependency-free .xlsx primitives (pure functions), imported by the engine.
-- `src/data/<trip>.js` — one plain-data module per trip (default-exports the full `TRIP` object: `meta/flights/hotels/transport/activities/routeDetail?/itinPool/itinDepart/visaPlan`). **Adding a trip = adding a data module + a 3-line page.**
+- `src/data/<trip>.js`: full-planner data modules. See README.md for the distinction between full planners and drafts.
 - Leg model: `routeDetail` now renders for any leg id present in `TRIP.routeDetail`, not a hardcoded set; side-trip legs (no `from`/`to`, no `role` — e.g. a day trip out of the last base) render after the route's last stop.
-- `src/pages/<trip>-trip-planner.astro` — 3 lines: import data, import Planner, render. `src/pages/index.astro` is the hub.
+- `src/pages/` contains planner pages and the hub (`index.astro`).
 - `src/data/drafts/` holds trip data for review pages without a budget ledger. The hub and calendar discover those drafts alongside the full planners.
 - `astro.config.mjs` — `site: 'https://dbeihl.github.io'`, `base: '/trip-planner'`, `build: { format: 'file' }` (preserves the `<name>-trip-planner.html` URLs).
 - `.github/workflows/deploy-astro.yml` — builds and deploys `dist/` to GitHub Pages via Actions on push to `main`.
@@ -28,9 +28,9 @@ The pre-Astro single-file planners were retired after the cutover was verified (
 
 ## The planner (`japan-trip-planner.html`)
 
-One self-contained file (no framework, no build, no network at view time): `<style>`, body markup for two tabs, and a `<script>` with two halves meeting at one shared state object, `window.__state`.
+The Astro layout composes the two-tab page with bundled styles and engine, sharing state through `window.__state`.
 
-- **Trip data** — all of it lives in one `TRIP` object at the top of the script (`meta`, `flights`, `hotels`, `transport`, `activities`, `routeDetail`, `itinPool`, `visaPlan`). The engine reads it through thin bindings (`const HOTELS = TRIP.hotels`, etc.) so the engine code stays data-agnostic. This is the Phase 1 seam; Phase 2 externalizes `TRIP` to JSON.
+- **Trip data**: see the data modules and layout described above.
 - **Budget engine** — `recalc()` reads the bound data, computes the total, and stashes everything on `window.__state`.
 - **Itinerary layer** — `ITIN_POOL` (narrative day content), `renderItinerary()` which renders a day-by-day _from_ `__state` (hotels/transport/costs injected via `moveData()` and the Stay-row builder), plus exports (`window.print()` PDF, `buildExcelWorkbook()` .xlsx incl. a Japan MOFA visa sheet, copy-as-text).
 
@@ -43,7 +43,7 @@ One self-contained file (no framework, no build, no network at view time): `<sty
 
 ## The generalization goal
 
-Separate the trip-agnostic **engine** from the trip-specific **data**, then generate the data. Phased plan in `GENERALIZATION-PLAN.md`; start with **Phase 1** (extract a `TripData` object in-file, no behavior change). Watch for the known-hard parts flagged in the plan review: the transport/legs model is hardcoded in `recalc()`, the flexible-night + optional-city UX isn't in the schema yet, and generated `TripData` needs loud key-alignment validation.
+See README.md for the current engine/data split and `GENERALIZATION-PLAN.md` for the original phased design. Generated `TripData` needs loud key-alignment validation.
 
 ## Editing conventions
 
