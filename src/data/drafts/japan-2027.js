@@ -124,13 +124,13 @@ export const travelDays = [
     date: "2027-03-22", title: "Start positioning to Davao (C)",
     note: "Use this card if the US departure is on March 22. Buy the lunch backup before boarding if the connection is short.",
     times: ["Before departure", "During the connection", "Between meals", "During the long-haul flight"],
-    meals: [departureBreakfast, meal("Connection-airport deli sandwich", "Before boarding if time allows", packed), carryOnSnack, cabinMeal("First long-haul meal or connection-airport rice bowl")],
+    meals: [departureBreakfast, meal("Connection-airport deli sandwich", "Before boarding if time allows", packed), carryOnSnack, cabinMeal("First long-haul meal")],
   },
   {
     date: "2027-03-23", title: "US to the Philippines (B or C)",
     note: "Option B starts here. For C, follow the same meal intervals if already in flight. Use elapsed time across the Date Line.",
-    times: ["Before departure or on waking", "During the flight", "Between meals", "During the long-haul flight"],
-    meals: [cabinMeal("Onboard breakfast or an airport café breakfast before boarding"), cabinMeal("Onboard lunch or a connection-airport deli sandwich"), carryOnSnack, cabinMeal("Long-haul dinner tray")],
+    times: ["During the flight after waking", "During the flight", "Between meals", "During the long-haul flight"],
+    meals: [cabinMeal("Onboard breakfast"), cabinMeal("Onboard lunch"), carryOnSnack, cabinMeal("Long-haul dinner tray")],
   },
   {
     date: "2027-03-24", title: "US to Haneda (A)",
@@ -141,14 +141,14 @@ export const travelDays = [
   {
     date: "2027-03-24", title: "Manila or Davao buffer (B or C)",
     note: "For B use the Manila choices. For C use the Davao choices. If still airborne, use cabin service or a packed meal.",
-    times: ["Before departure or after landing", "After landing or during the connection", "Between meals", "At the positioning hotel"],
-    meals: [cabinMeal("Pre-arrival breakfast or hotel breakfast after landing"), meal("Jollibee Manila T1 or Davao Lanang", "Manila T1 is open around the clock. Check Davao branch hours.", packed), carryOnSnack, meal("Positioning hotel dinner near Manila airport or in Davao", "Check the hotel’s dinner hours", "Jollibee Manila T1 or packed dinner in Davao")],
+    times: ["Before landing or after landing", "After landing or during the Manila connection", "Between meals", "At the positioning hotel"],
+    meals: [meal("Pre-arrival breakfast or hotel breakfast after landing", "Before landing or at the hotel after landing", packed, "No reservation"), meal("Jollibee Manila T1 or Davao Lanang", "Manila T1 is open around the clock. Check Davao branch hours.", packed), carryOnSnack, meal("Positioning hotel dinner near Manila airport or in Davao", "Check the hotel’s dinner hours", "Jollibee Manila T1 or packed dinner in Davao")],
   },
   {
     date: "2027-03-24", title: "Davao before departure",
-    note: "In option C, both travelers follow this plan once they reach Davao. Pack a snack for check-in and another for the Manila transfer.",
-    times: ["On waking", "Before departure", "During check-in", "Before boarding"],
-    meals: [davaoMeal, meal("SM Lanang food hall lunch", "Check food hall hours", packed), meal("SM Lanang bakery pastry", "Check bakery hours", packed), davaoMeal],
+    note: "In option C, both travelers follow this plan once they reach Davao. Pack dinner before leaving for the airport, a snack for check-in and another for the Manila transfer.",
+    times: ["On waking", "Before leaving for the airport", "Before leaving for the airport", "Before boarding"],
+    meals: [davaoMeal, meal("SM Lanang food hall lunch", "Check food hall hours", packed), meal("SM Lanang bakery pastry", "Check bakery hours", packed), meal("Packed dinner", "Before boarding", packed, "No reservation")],
   },
   {
     date: "2027-03-25", title: "Arrival at Haneda from the US (A)",
@@ -165,8 +165,8 @@ export const travelDays = [
   {
     date: "2027-04-10", title: "Haneda to the US",
     note: "Use the airport meal options before boarding. Keep the three-hour meal and snack interval through any connection, including when the calendar repeats.",
-    times: ["Before departure", "After security", "Between meals", "During the flight or after landing"],
-    meals: [meal("Yoshinoya at Haneda T3 before security", "Open around the clock", "Air Lawson Haneda T3"), meal("Haneda T3 Sky Kitchen lunch", "Select counters open around the clock", packed), carryOnSnack, cabinMeal("First onboard dinner or food court after landing")],
+    times: ["Before departure", "After security", "Between meals", "During the flight"],
+    meals: [meal("Yoshinoya at Haneda T3 before security", "Open around the clock", "Air Lawson Haneda T3"), meal("Haneda T3 Sky Kitchen lunch", "Select counters open around the clock", packed), carryOnSnack, cabinMeal("First onboard dinner")],
   },
   {
     date: "2027-04-10", title: "Haneda to Manila",
@@ -309,7 +309,7 @@ export const days = [
     meal("Yoshinoya at Haneda T3, before security", "24 hours", "Air Lawson in Haneda T3’s entrance plaza · 24 hours"),
     meal("Haneda T3 Tokyo Sky Kitchen, after security", "24 hours at select counters", "Haneda T3 airside convenience shop · check airport hours"),
     meal("Café & Books at Haneda T3, after security", "Check café hours", packed),
-    meal("Onboard dinner or Haneda T3 Sky Kitchen", "Carrier service or 24 hours at select counters", packed),
+    cabinMeal("Onboard dinner"),
   ], {
     times: ["Before departure", "After security", "Before boarding", "During the flight"],
     confirmShrine: false,
