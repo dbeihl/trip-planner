@@ -2,7 +2,9 @@
 
 A static Astro trip-planning site. [Open the trip hub](https://dbeihl.github.io/trip-planner/) to choose a destination. Full planners combine a budget ledger and a day-by-day itinerary over one shared state, with PDF, Excel, and text exports. Draft review pages show proposed trips without an adjustable budget ledger.
 
-The [Japan 2027 draft](https://dbeihl.github.io/trip-planner/japan-2027-trip-planner.html) compares arrival options and organizes each day around one area, with meal choices and backups. It also offers a downloadable visa itinerary. Both full planners and drafts appear on the hub and trip calendar.
+The [Japan 2027 draft](https://dbeihl.github.io/trip-planner/japan-2027-trip-planner.html) compares arrival and Tokyo hotel options and organizes each day around one area, with meal choices and backups. It also offers a downloadable visa itinerary. Both full planners and drafts appear on the hub and trip calendar.
+
+The Japan 2027 draft, visa workbook, and hub and calendar entries omit travelers' first names, flight numbers, flight times, and the US departure airport. Travel-day meals use cues relative to departure and landing. Its calendar group is "Two travelers."
 
 **Status:** this repo is now the canonical home of the live Japan trip (`src/data/japan.js`) as well as the workbench for generalizing the engine to other destinations. The design lives in [`GENERALIZATION-PLAN.md`](GENERALIZATION-PLAN.md); the work is tracked in Issues.
 

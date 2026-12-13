@@ -19,20 +19,18 @@ const REGISTRY = {
   philippines: { emoji: "🏝️", label: "Philippines", href: "philippines-trip-planner.html" },
 };
 
-// Who's going. The calendar is color-coded by traveler group, not by trip:
-// each trip takes its group's color. Three well-separated hues (orange /
-// blue / green) that read on both the light and dark paper.
 const GROUPS = {
   all: { label: "Everyone", members: "David, Suzanne, Mike & Sherry", color: "#c2410c" },
   couple: { label: "David & Suzanne", members: "David & Suzanne", color: "#1d4ed8" },
   parents: { label: "Mike & Sherry", members: "Mike & Sherry", color: "#15803d" },
+  twoTravelers: { label: "Two travelers", members: "Two travelers", color: "#26456b" },
 };
-const GROUP_ORDER = ["all", "couple", "parents"];
+const GROUP_ORDER = ["all", "couple", "parents", "twoTravelers"];
 const FALLBACK_GROUP = { label: "Unassigned", members: "", color: "#26456b" };
 
 const TRIP_GROUP = {
   japan: "all",
-  "japan-2027": "couple",
+  "japan-2027": "twoTravelers",
   seoul: "all",
   thailand: "couple",
   yellowstone: "parents",

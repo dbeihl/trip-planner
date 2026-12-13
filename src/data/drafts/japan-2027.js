@@ -1,42 +1,36 @@
-const palInternational = "https://www.philippineairlines.com/content/dam/palportal/migration/feature/timetable/261112-International-W26-as-of-Nov-12-2026.pdf#page=4";
-const palDomestic = "https://www.philippineairlines.com/content/dam/palportal/migration/feature/timetable/261112-Domestic-W29-as-of-Nov-12-2026.pdf#page=2";
-
 export const arrivals = {
   options: [
     {
       title: "A · Fly separately",
       cost: "$1,130–$1,920",
-      routing: "Mar 24 · David: DL2005 IND 07:05 → MSP 07:55, then DL121 MSP 12:05 → HND 14:35 Mar 25. Mar 25 · Suzanne: PR2822 DVO 02:55 → MNL 04:40, then PR422 MNL 09:05 → HND 14:10.",
-      time: "David 18h 30m · Suzanne 10h 15m, including connections.",
-      immigration: "Scheduled to land 25 minutes apart. Plan to clear immigration separately and meet in the public arrivals hall after baggage and customs. Reconfirm terminals and share a meeting point before leaving.",
-      breakdown: "IND–HND $900–$1,500 + DVO–HND $230–$420.",
+      routing: "One traveler departs the US on March 24. The other travels from Davao via Manila on March 25. Both arrive at Haneda on March 25.",
+      connections: "Allow for separate connections before reaching Haneda.",
+      immigration: "Clear immigration separately and meet in the public arrivals hall after baggage and customs. Confirm terminals before leaving.",
+      breakdown: "US to Haneda $900–$1,500 + Davao to Haneda $230–$420.",
     },
     {
       title: "B · Meet in Manila",
       cost: "$1,290–$2,330",
-      routing: "David leaves IND around Mar 23 and reaches MNL by Mar 24. Suzanne flies PR2822 from DVO at 02:55 Mar 25. Both board PR422 at 09:05 and land HND 14:10.",
-      time: "David about 38–52h with the Manila buffer · Suzanne 10h 15m. Shared flight 4h 05m.",
-      immigration: "You reach the Haneda immigration hall together. Join the visitor queue together if directed. Officers may process each traveler separately. David also clears Philippine entry the day before.",
-      breakdown: "IND–MNL $850–$1,450 + one MNL–HND seat $150–$320 + DVO–HND $230–$420 + Manila hotel $60–$140.",
+      routing: "The traveler coming from the US leaves around March 23 and reaches Manila by March 24. The traveler from Davao meets them in Manila. Both continue to Haneda on March 25.",
+      connections: "Allow for a Manila stopover for the traveler coming from the US.",
+      immigration: "You reach the Haneda immigration hall together. Join the visitor queue together if directed. Officers may process each traveler separately.",
+      breakdown: "US to Manila $850–$1,450 + one Manila to Haneda seat $150–$320 + Davao to Haneda $230–$420 + Manila hotel $60–$140.",
     },
     {
       title: "C · Start together in Davao",
       cost: "$1,460–$2,610",
-      routing: "David leaves IND around Mar 22–23 and aims to reach DVO by Mar 24. Both fly PR2822 DVO 02:55 → MNL 04:40 and PR422 MNL 09:05 → HND 14:10 on Mar 25.",
-      time: "David about 45–62h with the Davao buffer · Suzanne 10h 15m. Both share the full DVO–HND routing.",
-      immigration: "You travel together from Davao, including Philippine departure formalities in Manila. At Haneda, ask to approach together and follow the officers’ directions. David clears Philippine entry while positioning.",
-      breakdown: "IND–DVO $950–$1,650 + two DVO–HND seats $460–$840 + Davao hotel $50–$120.",
+      routing: "The traveler coming from the US leaves around March 22 or 23 and aims to reach Davao by March 24. Both fly via Manila to Haneda on March 25.",
+      connections: "Allow for a Davao stopover before traveling together.",
+      immigration: "You travel together from Davao, including Philippine departure formalities in Manila. At Haneda, ask to approach together and follow the officers’ directions.",
+      breakdown: "US to Davao $950–$1,650 + two Davao to Haneda seats $460–$840 + Davao hotel $50–$120.",
     },
   ],
   notes: [
     "USD estimates for two adults, economy, inbound only. Include a positioning hotel where shown. Add return tickets, bags, Philippine travel tax if applicable, airport transfers and meals separately. Compare against round-trip or multi-city booking totals before ticketing.",
-    "PAL advertised $478 round-trip DVO–HND for Feb 26–Mar 3, 2027 when checked Dec 13, 2026. That fare anchors the range but applies to a different trip. Exact March 25 fares and positioning flights still need quotes.",
-    "PAL’s winter timetable lists the 02:55 DVO flight as PR2822 (listed as PR282 in the notes). It gives PR422 at 09:05–14:10. Treat the listed Delta legs as preferred and verify both before purchase. All clock times are local.",
-    "In Manila, check baggage through to HND where available, confirm the domestic-to-international terminal transfer and pick a meeting point near the departure gate for B. In B or C, price David’s repositioning and PAL legs with enough buffer for separate tickets. For an overnight in the Philippines, confirm current entry and onward-ticket requirements.",
+    "PAL advertised $478 round-trip from Davao to Haneda for Feb 26–Mar 3, 2027 when checked Dec 13, 2026. That fare anchors the range but applies to a different trip. Exact March 25 fares and positioning flights still need quotes.",
+    "In Manila, check baggage through to Haneda where available and confirm the domestic-to-international terminal transfer. For option B, pick a meeting point near the departure gate. For B or C, leave enough time for separate tickets. For an overnight in the Philippines, confirm current entry and onward-ticket requirements.",
   ],
   sources: [
-    ["PAL international timetable", palInternational],
-    ["PAL domestic timetable", palDomestic],
     ["PAL Davao–Tokyo fares", "https://flights.philippineairlines.com/en/flights-from-davao-city-to-tokyo"],
     ["Delta flight search", "https://www.delta.com/flight-search/book-a-flight"],
     ["Philippine entry guidance", "https://philippineembassy-dc.org/visa/"],
@@ -44,18 +38,40 @@ export const arrivals = {
 };
 
 export const lodging = {
-  title: "Two nights to place",
-  property: "APA’s map record 722 points to Hotel Japan Shiga in Shiga Kogen, Nagano. Confirm that the booking search resolves to the same property before relying on it. The draft assumes a Kamata base for its Keikyu access to Haneda and its dinner options near the station. The Tokyo hotel is still open.",
-  gaps: "March 25 check-in for 14 nights means April 8 checkout. April 8 and 9 need lodging before the April 10 departure.",
+  stay: "Both options cover 16 nights in Tokyo, March 25 to April 10, 2027. No hotel has been chosen or booked. Hakone is a day trip on April 8.",
+  rates: "Rates seen December 13, 2026, for 2 adults in 1 room, room only. Rates may change. Totals include consumption tax and exclude Tokyo accommodation tax.",
+  base: "The day-by-day plan uses Kamata as its base. If you choose Takanawa, start from Sengakuji Station instead.",
   options: [
-    "Stay in Tokyo for all 16 nights and visit Hakone on April 8 as a day trip.",
-    "Book a Tokyo base through April 8, spend April 8 at a Hakone ryokan, and return to Tokyo or Shinagawa for April 9. Use luggage storage or forwarding if the properties can arrange it.",
-    "Spend April 8 at your Tokyo base and April 9 near the airport, with Hakone as a day trip.",
+    {
+      id: "apa-kamata",
+      name: "APA Hotel Keikyu Kamata-Ekimae",
+      room: "Queen Room · 160 cm bed · 18 m²",
+      total: "JPY 391,140",
+      plan: "The cheapest plan charges the card at booking.",
+      freeCancellationUntil: "March 24, 2027",
+      station: "Keikyu Kamata Station (west exit), 3-minute walk",
+      haneda: "As little as 8 minutes on a direct Keikyu train",
+      sources: [
+        ["Room and rates on Rakuten Travel", "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/182382"],
+      ],
+    },
+    {
+      id: "tokyu-takanawa",
+      name: "Tokyu Stay Takanawa",
+      room: "Comfort Double · 160 cm bed · 18 m² · in-room washer-dryer",
+      total: "JPY 522,040",
+      plan: "Weekly plan",
+      freeCancellationUntil: "March 22, 2027",
+      station: "Sengakuji Station (exit A2), 1-minute walk. Takanawa Gateway Station, 5 minutes on foot.",
+      haneda: "About 25 minutes on a direct Keikyu train from Sengakuji",
+      sources: [
+        ["Tokyu Stay room details", "https://www.tokyustay.co.jp/hotel/TN/room/"],
+        ["Tokyu Stay rates", "https://reservation.tokyustay.co.jp/ja?areaId=239&hotelCode=76e72ffb6b831366ae0d1d251e5e53b2"],
+        ["Tokyu Stay directions", "https://www.tokyustay.co.jp/en/hotel/takanawa-shinagawa-tokyo/#access"],
+      ],
+    },
   ],
-  sources: [
-    ["APA map record 722", "https://map.apahotel.com/map/722"],
-    ["APA booking search from the notes", "https://www3.apahotel.com/search_result/?econ_hotel_id=722&book-checkin=2027-03-25&book-no-night=14&book-no-room=1&book-no-people=2&book-smoking=1"],
-  ],
+  mapRecord722: "https://map.apahotel.com/map/722",
 };
 
 export const visa = {
@@ -72,7 +88,7 @@ export const visa = {
 
 export const season = {
   notes: "Tokyo’s usual cherry blossom window falls in late March and early April. Go early for hanami at Sumida Park, Chidorigafuchi or the Meguro River. Spring break overlaps the trip’s first half. Expect longer park, attraction and lunch lines and budget for higher hotel rates. Bloom timing shifts with the weather.",
-  disney: "The draft puts Tokyo Disneyland on Tuesday, April 6. Disney lists 09:00–21:00 and ¥10,900 per adult, or ¥21,800 for two. April 9 is ¥8,900 per adult if you swap Shinagawa and Disney and the Hakone plans allow it. Tickets are date- and park-specific and normally go on sale two months ahead at 14:00 JST. Check February 6 for April 6 tickets. Use the Disney app for food queues during spring break.",
+  disney: "The draft puts Tokyo Disneyland on Tuesday, April 6. Disney lists 09:00–21:00 and ¥10,900 per adult, or ¥21,800 for two. April 9 is ¥8,900 per adult if you swap Shinagawa and Disney. Tickets are date- and park-specific and normally go on sale two months ahead at 14:00 JST. Check February 6 for April 6 tickets. Use the Disney app for food queues during spring break.",
   sources: [
     ["GO TOKYO cherry blossom guide", "https://www.gotokyo.org/en/story/guide/the-japanese-cherry-blossom-trees/index.html"],
     ["Disney April 2027 park calendar", "https://www.tokyodisneyresort.jp/en/tdl/monthly/calendar/202704/"],
@@ -82,7 +98,7 @@ export const season = {
 };
 
 export const travelFood = [
-  "Pick the cards for your routing. Clock times are local, and meal times for unbooked legs and cabin service are planning estimates. Moving the departure date moves its meal card too.",
+  "Pick the cards for your route. Use the meal cues relative to departure, connections and landing.",
   "Set a three-hour timer after each meal or snack. While awake, eat the planned meal or use a packed backup when the timer goes off. Carry one shelf-stable serving per four hours of travel plus one spare. Restock on connections and follow security and destination food rules.",
 ];
 
@@ -96,84 +112,84 @@ function day(date, area, anchors, meals, options = {}) {
   return { date, area, anchors, meals, times: mealsAt, confirmShrine: true, ...options };
 }
 
-const inFlight = "In flight, timing estimated";
-const indyBreakfast = meal("Starbucks at Indianapolis airport", "Target before 06:00 EDT", packed);
-const manilaMeal = meal("Jollibee in Manila T1 departures", "24 hours", packed);
+const inFlight = "During the flight";
+const departureBreakfast = meal("Airport café breakfast", "Before boarding", packed);
+const manilaMeal = meal("Jollibee in Manila T1 departures", "Open around the clock", packed);
 const davaoMeal = meal("Jollibee Lanang, Davao", "Confirm branch hours before leaving", packed);
 const cabinMeal = (name) => meal(name, inFlight, packed, "No reservation for standard service");
 const carryOnSnack = meal("Packed crackers and trail mix", "Anytime, including in flight", "Pack a second sealed snack · anytime", "No reservation");
 
 export const travelDays = [
   {
-    date: "2027-03-22", title: "David · Start positioning to Davao (C)",
-    note: "Use this card if the US departure is on March 22. Move meals around the first flight and buy the lunch backup before boarding if the connection is short.",
-    times: ["06:00 EDT", "09:30 EDT", "13:00 EDT equivalent", "16:30 EDT equivalent"],
-    meals: [indyBreakfast, meal("Connection-airport deli sandwich", "Allow time before boarding, estimate", packed), carryOnSnack, cabinMeal("First long-haul meal or connection-airport rice bowl")],
+    date: "2027-03-22", title: "Start positioning to Davao (C)",
+    note: "Use this card if the US departure is on March 22. Buy the lunch backup before boarding if the connection is short.",
+    times: ["Before departure", "During the connection", "Between meals", "During the long-haul flight"],
+    meals: [departureBreakfast, meal("Connection-airport deli sandwich", "Before boarding if time allows", packed), carryOnSnack, cabinMeal("First long-haul meal")],
   },
   {
-    date: "2027-03-23", title: "David · US to the Philippines (B or C)",
-    note: "Option B starts here. For C, follow the same intervals if already in flight. Use elapsed time over the Date Line, then reset to Philippine time after landing.",
-    times: ["Start of waking travel", "+3 hours", "+6 hours", "+9 hours"],
-    meals: [cabinMeal("Onboard breakfast or Indianapolis airport Starbucks before boarding"), cabinMeal("Onboard lunch or a connection-airport deli sandwich"), carryOnSnack, cabinMeal("Long-haul dinner tray")],
+    date: "2027-03-23", title: "US to the Philippines (B or C)",
+    note: "Option B starts here. For C, follow the same meal intervals if already in flight. Use elapsed time across the Date Line.",
+    times: ["During the flight after waking", "During the flight", "Between meals", "During the long-haul flight"],
+    meals: [cabinMeal("Onboard breakfast"), cabinMeal("Onboard lunch"), carryOnSnack, cabinMeal("Long-haul dinner tray")],
   },
   {
-    date: "2027-03-24", title: "David · Indianapolis and Minneapolis (A)",
-    note: "Breakfast at IND and lunch at MSP are before DL121. Use the packed snack three hours after lunch if the first tray runs late. Repeat every three waking hours until the pre-arrival meal.",
-    times: ["05:45 EDT", "08:30 CDT", "11:30 CDT", "14:30 CDT equivalent"],
-    meals: [indyBreakfast, meal("MSP T1 Angel Food Bakery sandwich", "04:40–21:00 Wednesday", "MSP T1 fresh-food vending · 24 hours"), carryOnSnack, cabinMeal("Delta DL121 meal tray")],
+    date: "2027-03-24", title: "US to Haneda (A)",
+    note: "Eat before departing and at the connecting airport if time allows. Use a packed snack if the first tray runs late.",
+    times: ["Before departure", "During the connection", "Between meals", "During the long-haul flight"],
+    meals: [departureBreakfast, meal("Connection-airport sandwich", "Before boarding if time allows", "Airport vending snack or packed sandwich"), carryOnSnack, cabinMeal("Onboard meal tray")],
   },
   {
-    date: "2027-03-24", title: "David · Manila or Davao buffer (B or C)",
-    note: "For B use the Manila choices. For C use the Davao choices or your packed meal during the domestic hop. If still airborne at a slot, use cabin service or the packed backup.",
-    times: ["08:00 PHT", "11:30 PHT", "15:00 PHT", "18:30 PHT"],
-    meals: [cabinMeal("Pre-arrival breakfast or hotel breakfast after landing"), meal("Jollibee Manila T1 or Davao Lanang", "MNL 24 hours, DVO branch hours to verify", packed), carryOnSnack, meal("Positioning hotel dinner near Manila airport or in Davao", "17:30–21:00 estimate", "Jollibee Manila T1 · 24 hours, or packed dinner in Davao")],
+    date: "2027-03-24", title: "Manila or Davao buffer (B or C)",
+    note: "For B use the Manila choices. For C use the Davao choices. If still airborne, use cabin service or a packed meal.",
+    times: ["Before landing or after landing", "After landing or during the Manila connection", "Between meals", "At the positioning hotel"],
+    meals: [meal("Pre-arrival breakfast or hotel breakfast after landing", "Before landing or at the hotel after landing", packed, "No reservation"), meal("Jollibee Manila T1 or Davao Lanang", "Manila T1 is open around the clock. Check Davao branch hours.", packed), carryOnSnack, meal("Positioning hotel dinner near Manila airport or in Davao", "Check the hotel’s dinner hours", "Jollibee Manila T1 or packed dinner in Davao")],
   },
   {
-    date: "2027-03-24", title: "Suzanne · Davao before the early departure",
-    note: "David joins this plan in C after reaching Davao. Eat a packed meal around 22:30 PHT before DVO check-in if awake. Keep another snack for 02:00 and one for the terminal transfer in Manila.",
-    times: ["09:00 PHT", "12:00 PHT", "15:30 PHT", "19:00 PHT"],
-    meals: [davaoMeal, meal("SM Lanang food hall lunch", "11:00–20:00 planning window", packed), meal("SM Lanang bakery pastry", "11:00–20:00 planning window", packed), davaoMeal],
+    date: "2027-03-24", title: "Davao before departure",
+    note: "In option C, both travelers follow this plan once they reach Davao. Pack dinner before leaving for the airport, a snack for check-in and another for the Manila transfer.",
+    times: ["On waking", "Before leaving for the airport", "Before leaving for the airport", "Before boarding"],
+    meals: [davaoMeal, meal("SM Lanang food hall lunch", "Check food hall hours", packed), meal("SM Lanang bakery pastry", "Check bakery hours", packed), meal("Packed dinner", "Before boarding", packed, "No reservation")],
   },
   {
-    date: "2027-03-25", title: "David · Delta arrival at Haneda (A)",
-    note: "Use Japan time for these slots. If cabin service comes earlier, move the next packed snack forward too. Eat at the gate, in the terminal or before transfer when the queue disrupts a slot.",
-    times: ["08:30 JST", "12:00 JST", "15:00 JST", "18:30 JST"],
-    meals: [cabinMeal("Delta DL121 pre-arrival breakfast or packed oats"), carryOnSnack, meal("Air Lawson in Haneda T3’s entrance plaza", "24 hours", packed), meal("Nihao Honten in Kamata", "17:00–22:00 planning window", "Kamata Station food hall bento · through 20:00 estimate")],
+    date: "2027-03-25", title: "Arrival at Haneda from the US (A)",
+    note: "Move the next snack forward if cabin service comes early. Eat in the terminal before the transfer if queues delay it.",
+    times: ["Before landing", "During the flight", "After landing", "After check-in"],
+    meals: [cabinMeal("Pre-arrival breakfast or packed oats"), cabinMeal("Onboard lunch"), meal("Air Lawson in Haneda T3’s entrance plaza", "Open around the clock", packed), meal("Nihao Honten in Kamata", "Check dinner hours", "Kamata Station food hall bento")],
   },
   {
-    date: "2027-03-25", title: "Suzanne and David on B/C · PAL arrival at Haneda",
-    note: "Suzanne starts with PR2822 from Davao, joined by David in C. In B, David meets her at Manila. Eat around 02:00 PHT before the Davao flight if awake and use another packed snack by 05:30 PHT during the Manila transfer.",
-    times: ["08:00 PHT", "11:30 PHT", "15:00 JST", "18:30 JST"],
-    meals: [manilaMeal, cabinMeal("PR422 meal tray"), meal("Air Lawson in Haneda T3’s entrance plaza", "24 hours", packed), meal("Nihao Honten in Kamata", "17:00–22:00 planning window", "Kamata Station food hall bento · through 20:00 estimate")],
+    date: "2027-03-25", title: "Arrival at Haneda via Manila",
+    note: "Option B meets in Manila. In C both travelers start in Davao. Pack a snack for before the Davao departure and another for the Manila transfer.",
+    times: ["During the Manila connection", "During the flight", "After landing", "After check-in"],
+    meals: [manilaMeal, cabinMeal("Onboard meal tray"), meal("Air Lawson in Haneda T3’s entrance plaza", "Open around the clock", packed), meal("Nihao Honten in Kamata", "Check dinner hours", "Kamata Station food hall bento")],
   },
   {
-    date: "2027-04-10", title: "David · Haneda to Indianapolis",
-    note: "Routing and departure time are open. Use an MSP food stop if connecting there. After lunch, repeat the three-hour timer through boarding, flight meals and the connection even when the local calendar repeats.",
-    times: ["09:00 JST", "12:00 JST", "+3 hours", "+6 hours"],
-    meals: [meal("Yoshinoya at Haneda T3 before security", "24 hours", "Air Lawson Haneda T3 · 24 hours"), meal("Haneda T3 Sky Kitchen lunch", "24 hours at select counters", packed), carryOnSnack, cabinMeal("First onboard dinner, or MSP T1 food court if already landed")],
+    date: "2027-04-10", title: "Haneda to the US",
+    note: "Use the airport meal options before boarding. Keep the three-hour meal and snack interval through any connection, including when the calendar repeats.",
+    times: ["Before departure", "After security", "Between meals", "During the flight"],
+    meals: [meal("Yoshinoya at Haneda T3 before security", "Open around the clock", "Air Lawson Haneda T3"), meal("Haneda T3 Sky Kitchen lunch", "Select counters open around the clock", packed), carryOnSnack, cabinMeal("First onboard dinner")],
   },
   {
-    date: "2027-04-10", title: "Suzanne · Haneda to Manila",
-    note: "These slots assume an afternoon departure and evening Manila arrival. Eat the onboard meal or a packed snack by 17:30 JST, then eat again by 22:30 PHT if connecting straight to Davao. Shift the slots around the confirmed flight.",
-    times: ["09:00 JST", "12:00 JST", "15:00 JST", "19:30 PHT"],
-    meals: [meal("Yoshinoya at Haneda T3 before security", "24 hours", "Air Lawson Haneda T3 · 24 hours"), meal("Haneda T3 Sky Kitchen lunch", "24 hours at select counters", packed), meal("Café & Books at Haneda T3 or a packed boarding snack", "07:30–21:30 for the café", packed), manilaMeal],
+    date: "2027-04-10", title: "Haneda to Manila",
+    note: "Use the onboard meal or a packed snack. Eat again during the connection if continuing to Davao.",
+    times: ["Before departure", "After security", "Before boarding", "After landing"],
+    meals: [meal("Yoshinoya at Haneda T3 before security", "Open around the clock", "Air Lawson Haneda T3"), meal("Haneda T3 Sky Kitchen lunch", "Select counters open around the clock", packed), meal("Café & Books at Haneda T3 or a packed boarding snack", "Check café hours", packed), manilaMeal],
   },
   {
-    date: "2027-04-11", title: "Suzanne · Manila to Davao if the connection lands next day",
-    note: "For an overnight connection, have a packed bite around 01:30 PHT if awake and the previous snack was around 22:30. If you fly home April 10, use the same meal choices that evening.",
-    times: ["08:00 PHT", "11:30 PHT", "15:00 PHT", "18:30 PHT"],
-    meals: [davaoMeal, meal("SM Lanang food hall lunch", "11:00–20:00 planning window", packed), meal("SM Lanang bakery pastry", "11:00–20:00 planning window", packed), davaoMeal],
+    date: "2027-04-11", title: "Manila to Davao if the connection lands next day",
+    note: "For an overnight connection, eat a packed snack if you are still awake three hours after the previous meal. Use the same choices if you fly home April 10.",
+    times: ["Before departure", "After landing", "Between meals", "After the transfer"],
+    meals: [manilaMeal, meal("SM Lanang food hall lunch", "Check food hall hours", packed), meal("SM Lanang bakery pastry", "Check bakery hours", packed), davaoMeal],
   },
 ];
 
 export const days = [
   day("2027-03-25", "Arrival and Kamata", ["Meet after Haneda arrivals, then check in", "Gyoza dinner near Kamata Station if energy allows"], [
-    meal("Manila gate café or Delta pre-arrival meal", "Around 08:00 PHT on PAL, carrier service on Delta", packed),
-    meal("PR422 onboard meal or a packed lunch on Delta", "Aim for 11:30 PHT on PAL or 12:00 JST on Delta", packed),
-    meal("Air Lawson in Haneda T3’s entrance plaza", "24 hours", packed),
-    meal("Nihao Honten gyoza, Kamata", "17:00–22:00 planning window", "Kamata Station food hall bento · through 20:00"),
+    meal("Manila gate café or pre-arrival meal", "During a connection or in flight", packed),
+    meal("Onboard meal or a packed lunch", "During the flight", packed),
+    meal("Air Lawson in Haneda T3’s entrance plaza", "Open around the clock", packed),
+    meal("Nihao Honten gyoza, Kamata", "Check dinner hours", "Kamata Station food hall bento"),
   ], {
-    times: ["08:00 PHT / in flight", "11:30 PHT / 12:00 JST", "15:00 JST", "18:30 JST"],
+    times: ["Before departure or during the flight", "During the flight", "After landing", "After check-in"],
     confirmShrine: false,
     visaActivity: "Arrive in Japan at Haneda Airport. Travel to Tokyo accommodation.",
   }),
@@ -273,7 +289,7 @@ export const days = [
     meal("Kinosuke grilled fish in Hakone-Yumoto", "17:30–22:00 on Thursday, last order 21:30", "7-Eleven Hakone-Yumoto Ekimae bento · 24 hours", "Reservation advised"),
   ], {
     times: ["10:00", "12:30", "15:30", "18:30"],
-    note: "Eat a packed breakfast by 08:00 if leaving early. For an overnight, a reserved ryokan dinner can replace Kinosuke. Confirm the last train if returning to Tokyo.",
+    note: "Eat a packed breakfast by 08:00 if leaving early. Confirm the last train back to Tokyo before dinner.",
     visaActivity: "Visit Hakone-Yumoto and the Hakone Open-Air Museum in Hakone, Kanagawa.",
     sources: [
       ["Hakone Cafe", "https://www.hakonenavi.jp/spot/1254"],
@@ -292,11 +308,12 @@ export const days = [
   day("2027-04-10", "Haneda departure", ["Check in for the international flights", "T3 observation deck before security if time allows"], [
     meal("Yoshinoya at Haneda T3, before security", "24 hours", "Air Lawson in Haneda T3’s entrance plaza · 24 hours"),
     meal("Haneda T3 Tokyo Sky Kitchen, after security", "24 hours at select counters", "Haneda T3 airside convenience shop · check airport hours"),
-    meal("Café & Books at Haneda T3, after security", "07:30–21:30", packed),
-    meal("Onboard dinner or Haneda T3 Sky Kitchen", "Carrier service or 24 hours at select counters", packed),
+    meal("Café & Books at Haneda T3, after security", "Check café hours", packed),
+    cabinMeal("Onboard dinner"),
   ], {
+    times: ["Before departure", "After security", "Before boarding", "During the flight"],
     confirmShrine: false,
-    note: "Return flights and terminals are open. Allow about three hours at the airport and shift the meal times around check-in.",
+    note: "Return flights and terminals are open. Allow about three hours at the airport, with time to eat before boarding.",
     visaActivity: "Depart Japan via Haneda Airport.",
   }),
 ];

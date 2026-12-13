@@ -22,5 +22,5 @@ There are no logins or private itineraries in the static site. Full planners sho
 
 ## Shared views
 
-- `calendar.html`: the "David & Suzanne" group and its trips, plus the "Everyone" trips, linked to each planner.
+- `calendar.html`: shared trips linked to each planner.
 - Full planners' Itinerary tabs and draft review pages, which both see.
