@@ -1,0 +1,85 @@
+import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+
+async function expectMealChoices(card) {
+  await expect(card.getByRole("row")).toHaveCount(5);
+  for (const meal of ["Breakfast", "Lunch", "Snack", "Dinner"]) {
+    const row = card.getByRole("row", { name: new RegExp(`^${meal}\\b`) });
+    await expect(row.getByRole("cell").first().locator("strong")).toHaveText(/\S/);
+    await expect(row.getByTestId("meal-backup")).toHaveText(/\S/);
+  }
+}
+
+test("the hub opens the 2027 Japan draft with a complete food-first schedule", async ({ page }) => {
+  await page.goto("/trip-planner/");
+  const draftCard = page.getByRole("link", { name: /Japan 2027/ });
+  await expect(draftCard).toContainText("Draft");
+  await draftCard.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Japan 2027");
+
+  const arrivals = page.getByRole("region", { name: "Getting to Haneda" });
+  await expect(arrivals.getByRole("article")).toHaveCount(3);
+  await expect(arrivals).toContainText("25 minutes apart");
+  await expect(arrivals).toContainText("separately");
+  await expect(arrivals).toContainText("PR422");
+
+  const days = page.getByRole("region", { name: "Day-by-day plan" }).getByRole("article");
+  await expect(days).toHaveCount(17);
+  await expect(days.first()).toContainText("Mar 25");
+  await expect(days.last()).toContainText("Apr 10");
+  for (const day of await days.all()) {
+    await expectMealChoices(day);
+  }
+  await expect(page.getByText("Shrine to confirm", { exact: true })).toHaveCount(14);
+  await expect(page.getByRole("heading", { name: "Hakone" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tokyo Disneyland" })).toBeVisible();
+});
+
+test.describe("with service workers disabled", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("the loaded Japan 2027 planner downloads the visa sheet offline", async ({ page, context }) => {
+    await page.goto("/trip-planner/japan-2027-trip-planner.html");
+    await context.setOffline(true);
+    const sheet = page.getByRole("link", { name: "Download visa itinerary (.xlsx)" });
+    const [download] = await Promise.all([page.waitForEvent("download"), sheet.click()]);
+    expect(new URL(download.url()).protocol).toMatch(/^(data|blob):$/);
+    expect(download.suggestedFilename()).toBe("japan-2027-visa.xlsx");
+    const workbook = await readFile(await download.path());
+    expect(workbook.subarray(0, 4)).toEqual(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+    const content = workbook.toString("utf8");
+    expect(content).toContain("Travel Itinerary");
+    expect(content).toContain("March 25, 2027");
+    expect(content).toContain("April 10, 2027");
+    expect(content).toContain("Depart Japan via Haneda Airport.");
+  });
+});
+
+test("travel meal cards cover positioning and returns, and arrival outcomes fit on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/trip-planner/japan-2027-trip-planner.html");
+  const arrivals = page.getByRole("region", { name: "Getting to Haneda" });
+  await expect(arrivals.getByRole("article")).toHaveCount(3);
+  for (const option of await arrivals.getByRole("article").all()) {
+    for (const label of ["Travel time", "After landing"]) {
+      const bounds = await option.getByText(label, { exact: true }).boundingBox();
+      expect(bounds.x).toBeGreaterThanOrEqual(0);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(390);
+    }
+  }
+  const feeds = page.getByRole("region", { name: "Flight-day meals" });
+  await expect(feeds.getByRole("article")).toHaveCount(10);
+  for (const card of await feeds.getByRole("article").all()) {
+    await expectMealChoices(card);
+  }
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("the 2027 calendar lists the spring Japan trip and opens the draft", async ({ page }) => {
+  await page.goto("/trip-planner/calendar.html");
+  await page.getByRole("link", { name: /Japan 2027/ }).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Japan 2027");
+});

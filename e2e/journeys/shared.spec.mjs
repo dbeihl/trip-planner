@@ -3,13 +3,13 @@
 import { test, expect } from "@playwright/test";
 
 const legend = (page, label) =>
-  page.getByTestId("calendar-legend-item").filter({ hasText: label });
+  page.getByTestId("calendar-legend-item").filter({ has: page.getByText(label, { exact: true }) });
 
 test.describe("David & Suzanne — shared calendar", () => {
   test("their couple trips and the everyone trips are labeled for them", async ({ page }) => {
     await page.goto("/trip-planner/calendar.html");
     await expect(page.locator(".group-label").filter({ hasText: "David & Suzanne" })).toHaveCount(1);
-    for (const trip of ["Philippines", "Thailand"]) {
+    for (const trip of ["Japan 2027", "Philippines", "Thailand"]) {
       await expect(legend(page, trip)).toHaveAttribute("data-group", "couple");
     }
     for (const trip of ["Japan", "Seoul & Busan"]) {

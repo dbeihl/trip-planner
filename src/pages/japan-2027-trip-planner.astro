@@ -1,0 +1,223 @@
+---
+import { Buffer } from "node:buffer";
+import "../styles/planner.css";
+import MealTable from "../components/MealTable.astro";
+import { arrivals, days, lodging, season, travelDays, travelFood, visa } from "../data/drafts/japan-2027.js";
+import { buildVisaItinerary } from "../scripts/japan-2027-visa.js";
+
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC", weekday: "short", month: "short", day: "numeric",
+});
+const workbook = Buffer.from(buildVisaItinerary(days)).toString("base64");
+const visaDownload = `data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${workbook}`;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Japan 2027 | Trip Planner</title>
+    <script is:inline>
+      try {
+        var savedTheme = localStorage.getItem("theme");
+        if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="site-nav">
+      <a class="site-wordmark" href="index.html">
+        <span class="star" aria-hidden="true">✦</span> Trip Planner
+      </a>
+      <a class="calendar" href="calendar.html">Trip calendar</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light or dark mode">
+        <span aria-hidden="true">☾</span>
+      </button>
+    </header>
+
+    <main>
+      <header class="intro">
+        <p class="eyebrow">Mar 25 to Apr 10, 2027 · Draft</p>
+        <h1>Japan 2027</h1>
+        <p>Tokyo at one area a day, with a full day each in Hakone and Tokyo Disneyland.</p>
+        <nav aria-label="Trip sections">
+          <a href="#arrivals">Arrivals</a>
+          <a href="#lodging">Lodging</a>
+          <a href="#visa">Visa itinerary</a>
+          <a href="#days">Day-by-day</a>
+          <a href="#flight-meals">Flight-day meals</a>
+        </nav>
+      </header>
+
+      <section id="arrivals" aria-labelledby="arrivals-title">
+        <h2 id="arrivals-title">Getting to Haneda</h2>
+        <div class="comparison">
+          {arrivals.options.map((option) => (
+            <article class="arrival">
+              <h3>{option.title}</h3>
+              <dl>
+                <div><dt>Estimated cost for two</dt><dd><strong>{option.cost}</strong><small>{option.breakdown}</small></dd></div>
+                <div><dt>Route</dt><dd>{option.routing}</dd></div>
+                <div><dt>Travel time</dt><dd>{option.time}</dd></div>
+                <div><dt>After landing</dt><dd>{option.immigration}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+        {arrivals.notes.map((note) => <p>{note}</p>)}
+        <p class="sources">{arrivals.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+      </section>
+
+      <section id="lodging" aria-labelledby="lodging-title">
+        <h2 id="lodging-title">{lodging.title}</h2>
+        <p>{lodging.property}</p>
+        <p>{lodging.gaps}</p>
+        <ul>{lodging.options.map((option) => <li>{option}</li>)}</ul>
+        <p class="sources">{lodging.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+      </section>
+
+      <section id="visa" aria-labelledby="visa-title">
+        <h2 id="visa-title">Tourist visa and itinerary sheet</h2>
+        <p>{visa.timing}</p>
+        <p>{visa.duration}</p>
+        <p>{visa.draft}</p>
+        <p><a class="button" href={visaDownload} download="japan-2027-visa.xlsx">Download visa itinerary (.xlsx)</a></p>
+        <p class="sources">{visa.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+      </section>
+
+      <section id="days" aria-labelledby="days-title">
+        <h2 id="days-title">Day-by-day plan</h2>
+        <p>{season.notes}</p>
+        <p>{season.disney}</p>
+        <p class="sources">{season.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+        <p>Eat something within four waking hours. Carry a backup and switch to it if the queue will push the next meal past four hours. Meal times are targets. Verify venue hours and reservations for your date.</p>
+        <p><a href="#flight-meals">See food stops for positioning, flights and connections.</a></p>
+        <nav aria-label="Jump to a day" class="day-links">
+          {days.map((day) => (
+            <a href={`#day-${day.date}`}>
+              <time datetime={day.date}>{dateFormat.format(new Date(day.date))}</time>
+              <span>{day.area}</span>
+            </a>
+          ))}
+        </nav>
+
+        {days.map((day) => (
+          <article id={`day-${day.date}`} aria-labelledby={`title-${day.date}`}>
+            <header>
+              <time class="eyebrow" datetime={day.date}>{dateFormat.format(new Date(day.date))}</time>
+              <h3 id={`title-${day.date}`}>{day.area}</h3>
+            </header>
+            <ul>{day.anchors.map((anchor) => <li>{anchor}</li>)}</ul>
+            {day.confirmShrine && <p class="shrine">Shrine to confirm</p>}
+            {day.note && <p>{day.note}</p>}
+            <MealTable label={`Meals for ${day.area}`} meals={day.meals} times={day.times} />
+            {day.sources && <p class="sources">{day.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>}
+          </article>
+        ))}
+      </section>
+      <section id="flight-meals" aria-labelledby="flight-meals-title">
+        <h2 id="flight-meals-title">Flight-day meals</h2>
+        {travelFood.map((note) => <p>{note}</p>)}
+        <p class="sources">
+          <a href="https://www.ind.com/dining-shopping-services/dining/starbucks">IND airport Starbucks</a>
+          <a href="https://www.mspairport.com/airport/eat-shop-relax">MSP dining directory</a>
+          <a href="https://betternaia.com/dining/jollibee-t1-departures-lobby">Manila T1 Jollibee</a>
+          <a href="https://tokyo-haneda.com/en/shop_and_dine/">Haneda dining directory</a>
+        </p>
+        {travelDays.map(({ date, title, note, meals, times }) => (
+          <article>
+            <header>
+              <time class="eyebrow" datetime={date}>{dateFormat.format(new Date(date))}</time>
+              <h3>{title}</h3>
+            </header>
+            <p>{note}</p>
+            <MealTable label={`Meals for ${title}`} meals={meals} times={times} />
+          </article>
+        ))}
+      </section>
+    </main>
+    <script>
+      const root = document.documentElement;
+      const toggle = document.querySelector("#themeToggle");
+      const icon = toggle.querySelector("span");
+      const preference = matchMedia("(prefers-color-scheme: dark)");
+      const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : preference.matches;
+      const paint = () => {
+        const dark = isDark();
+        icon.textContent = dark ? "☀" : "☾";
+        toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      };
+      toggle.addEventListener("click", () => {
+        root.dataset.theme = isDark() ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+        paint();
+      });
+      preference.addEventListener("change", paint);
+      paint();
+    </script>
+  </body>
+</html>
+
+<style>
+  main { max-width: 73rem; margin: auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 4rem; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; }
+  h2, h3 {
+    color: var(--indigo-deep);
+    font-family: "Ledger Serif", Georgia, serif;
+    font-weight: 400;
+    margin: 0 0 .6rem;
+  }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  h3 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+  p, ul { margin: .65rem 0; }
+  ul { padding-left: 1.3rem; }
+  li + li { margin-top: .25rem; }
+  a { color: var(--indigo); }
+  .calendar { margin-left: auto; }
+  .intro { padding: 0 0 1.6rem; border-bottom: 1px solid var(--line-strong); }
+  .intro nav, .sources { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; }
+  .intro nav { margin-top: 1rem; }
+  .sources { font-size: .85rem; margin-top: 1rem; }
+  section { margin-top: 2.5rem; }
+  section, article { scroll-margin-top: 4.5rem; }
+  .comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .arrival { margin: 0; }
+  .arrival dl, .arrival dd { margin: 0; }
+  .arrival dl { display: grid; gap: .7rem; }
+  .arrival dt { color: var(--indigo-deep); font-size: .85rem; font-weight: 650; }
+  .arrival dd { font-size: .9rem; }
+  .arrival small { display: block; color: var(--ink-soft); }
+  .button {
+    display: inline-block;
+    padding: .45rem .75rem;
+    border: 1px solid var(--indigo);
+    border-radius: .25rem;
+    font-weight: 650;
+  }
+  .day-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: .35rem;
+    margin: 1.2rem 0;
+  }
+  .day-links a { padding: .45rem .7rem; border: 1px solid var(--line-strong); border-radius: .3rem; text-decoration: none; }
+  .day-links a:hover, .day-links a:focus-visible { background: var(--indigo-wash); text-decoration: underline; }
+  .day-links time { display: block; font-size: .75rem; color: var(--ink-soft); }
+  article {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--indigo);
+    border-radius: .35rem;
+    padding: clamp(.65rem, 2vw, 1.25rem);
+    margin: 1rem 0;
+  }
+  .shrine { color: var(--shu); font-size: .85rem; }
+  @media (max-width: 45rem) {
+    .comparison { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .site-nav, nav { display: none; }
+    main { padding: 0; }
+    article { break-inside: avoid; }
+  }
+</style>

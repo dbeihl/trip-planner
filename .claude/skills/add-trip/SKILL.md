@@ -1,11 +1,11 @@
 ---
 name: add-trip
-description: Research and add a new trip planner — drafts research/<slug>.md, the src/data/<slug>.js data module, and the 3-line page; gated by the trip validator and an Astro build; ends in a PR. Use when the user asks to add a destination/trip (e.g. "add Portugal", "new trip: Banff").
+description: Research and add a new full trip planner with a budget ledger, creating research/<slug>.md, the src/data/<slug>.js data module, and the 3-line page; gated by the trip validator and an Astro build; ends in a PR. Use when the user asks to add a full destination planner (e.g. "add Portugal", "new trip: Banff").
 ---
 
-# Add a trip
+# Add a full planner
 
-Turn "add <destination>" into a working planner page, validated and PR'd. The reference for every step is an existing module: `src/data/zion.js` (road trip), `src/data/italy.js` (rail, no rental), `src/data/philippines.js` (multi-island flights). `GENERALIZATION-PLAN.md` §"the generation routine" and `research/yellowstone.md` set the pattern.
+Use these steps for full planners. For the distinction between full planners and drafts, see [README.md](../../../README.md). The reference for every step is an existing module: `src/data/zion.js` (road trip), `src/data/italy.js` (rail, no rental), `src/data/philippines.js` (multi-island flights). `GENERALIZATION-PLAN.md` §"the generation routine" and `research/yellowstone.md` set the pattern.
 
 ## Inputs to collect (ask if missing)
 
@@ -24,7 +24,7 @@ Turn "add <destination>" into a working planner page, validated and PR'd. The re
    - `meta.lodgingTaxBuffer` is a lodging-only planning margin; omit `meta.reference` unless there's a real package quote.
    - Include `meta.hub` (`order`, `emoji`, `title`, `meta`, `go`, `blurb`) — the hub page builds its card from it automatically.
    - Road trips: include `transport.rental` (+ `flat`/vehicle-scaled legs). Rail/fly trips: omit `rental`.
-3. **Create the page** — `src/pages/<slug>-trip-planner.astro`, 3 lines, same as every other trip page (import data module, import `Planner`, render).
+3. **Create the page**: `src/pages/<slug>-trip-planner.astro`, 3 lines, same as the existing full-planner pages (import data module, import `Planner`, render).
 4. **Two manual registries** (the hub card is automatic, these two are not):
    - `SITE_TRIPS` in `src/scripts/engine.js` (the "Change trip" dropdown) — one entry.
    - `COORDS` in `worker/src/trips.js` — gateway lat/lon, `label`, `country`, `countryName`, `advisoryMatch` (foreign trips), `destAirport`, `cityCode`.
