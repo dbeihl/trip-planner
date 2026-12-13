@@ -56,10 +56,9 @@ export const lodging = {
       plan: "The cheapest plan charges the card at booking.",
       freeCancellationUntil: "March 24, 2027",
       station: "Keikyu Kamata Station (west exit), 3-minute walk",
-      haneda: "8 minutes on a direct Keikyu train",
+      haneda: "As little as 8 minutes on a direct Keikyu train",
       sources: [
         ["Room and rates on Rakuten Travel", "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/182382"],
-        ["APA directions", "https://www3.apahotel.com/es/hotel/syutoken/tokyo/keikyukamata-ekimae/pamphlet/"],
       ],
     },
     {
@@ -69,7 +68,7 @@ export const lodging = {
       total: "JPY 522,040",
       plan: "Weekly plan",
       freeCancellationUntil: "March 22, 2027",
-      station: "Sengakuji Station (exit A2), 1-minute walk. Takanawa Gateway Station, 5-minute walk.",
+      station: "Sengakuji Station (exit A2), 1-minute walk. Takanawa Gateway Station, 5 minutes on foot.",
       haneda: "About 25 minutes on a direct Keikyu train from Sengakuji",
       sources: [
         ["Tokyu Stay room details", "https://www.tokyustay.co.jp/hotel/TN/room/"],
