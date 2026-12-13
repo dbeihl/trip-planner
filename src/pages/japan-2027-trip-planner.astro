@@ -1,0 +1,223 @@
+---
+import "../styles/planner.css";
+import { arrivals, days, lodging, season, travelFood, visa } from "../data/drafts/japan-2027.js";
+
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC", weekday: "short", month: "short", day: "numeric",
+});
+const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Japan 2027 | Trip Planner</title>
+    <script is:inline>
+      try {
+        var savedTheme = localStorage.getItem("theme");
+        if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="site-nav">
+      <a class="site-wordmark" href="index.html">
+        <span class="star" aria-hidden="true">✦</span> Trip Planner
+      </a>
+      <a class="calendar" href="calendar.html">Trip calendar</a>
+    </header>
+
+    <main>
+      <header class="intro">
+        <p class="eyebrow">Mar 25 to Apr 10, 2027 · Draft</p>
+        <h1>Japan 2027</h1>
+        <p>Tokyo at one area a day, with a full day each in Hakone and Tokyo Disneyland.</p>
+        <nav aria-label="Trip sections">
+          <a href="#arrivals">Arrivals</a>
+          <a href="#days">Day-by-day</a>
+          <a href="#lodging">Lodging</a>
+          <a href="#visa">Visa itinerary</a>
+        </nav>
+      </header>
+
+      <section id="arrivals" aria-labelledby="arrivals-title">
+        <h2 id="arrivals-title">Getting to Haneda</h2>
+        <p class="comparison-hint">Scroll the table for travel times and immigration details.</p>
+        <div class="comparison" role="region" aria-label="Arrival options table" tabindex="0">
+          <table class="arrival-table">
+            <thead>
+              <tr><th scope="col">Route</th><th scope="col">Cost for two</th><th scope="col">Travel time</th><th scope="col">After landing</th></tr>
+            </thead>
+            <tbody>
+              {arrivals.options.map((option) => (
+                <tr>
+                  <th scope="row"><strong>{option.title}</strong><small>{option.routing}</small></th>
+                  <td><strong>{option.cost}</strong><small>{option.breakdown}</small></td>
+                  <td>{option.time}</td>
+                  <td>{option.immigration}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {arrivals.notes.map((note) => <p>{note}</p>)}
+        <p class="sources">{arrivals.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+      </section>
+
+      <section id="lodging" aria-labelledby="lodging-title">
+        <h2 id="lodging-title">{lodging.title}</h2>
+        <p>{lodging.property}</p>
+        <p>{lodging.gaps}</p>
+        <ul>{lodging.options.map((option) => <li>{option}</li>)}</ul>
+        <p class="sources">{lodging.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+      </section>
+
+      <section id="visa" aria-labelledby="visa-title">
+        <h2 id="visa-title">Tourist visa and itinerary sheet</h2>
+        <p>{visa.timing}</p>
+        <p>{visa.duration}</p>
+        <p>{visa.draft}</p>
+        <p><a class="button" href="japan-2027-visa.xlsx" download>Download visa itinerary (.xlsx)</a></p>
+        <p class="sources">{visa.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+      </section>
+
+      <section id="days" aria-labelledby="days-title">
+        <h2 id="days-title">Day-by-day plan</h2>
+        <p>{season.notes}</p>
+        <p>{season.disney}</p>
+        <p class="sources">{season.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+        <p>Eat something within four waking hours. Carry a backup and switch to it if the queue will push the next meal past four hours. Meal times are targets. Verify venue hours and reservations for your date.</p>
+        <details class="travel-food">
+          <summary>Food plan for flights and connections</summary>
+          {travelFood.map((note) => <p>{note}</p>)}
+        </details>
+        <nav aria-label="Jump to a day" class="day-links">
+          {days.map((day) => (
+            <a href={`#day-${day.date}`}>
+              <time datetime={day.date}>{dateFormat.format(new Date(day.date))}</time>
+              <span>{day.area}</span>
+            </a>
+          ))}
+        </nav>
+
+        {days.map((day) => (
+          <article id={`day-${day.date}`} aria-labelledby={`title-${day.date}`}>
+            <header>
+              <time class="eyebrow" datetime={day.date}>{dateFormat.format(new Date(day.date))}</time>
+              <h3 id={`title-${day.date}`}>{day.area}</h3>
+            </header>
+            <ul>{day.anchors.map((anchor) => <li>{anchor}</li>)}</ul>
+            {day.confirmShrine && <p class="shrine">Shrine to confirm</p>}
+            {day.note && <p>{day.note}</p>}
+            <table class="meal-table" aria-label={`Meals for ${day.area}`}>
+              <thead>
+                <tr><th scope="col">Meal</th><th scope="col">First choice</th><th scope="col">Backup</th></tr>
+              </thead>
+              <tbody>
+                {day.meals.map((meal, i) => (
+                  <tr>
+                    <th scope="row">{mealLabels[i]}<small>{day.times[i]}</small></th>
+                    <td><strong>{meal.name}</strong><small>{meal.hours} · {meal.booking}</small></td>
+                    <td>{meal.backup}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {day.sources && <p class="sources">{day.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>}
+          </article>
+        ))}
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  main { max-width: 73rem; margin: auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 4rem; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; }
+  h2, h3 {
+    color: var(--indigo-deep);
+    font-family: "Ledger Serif", Georgia, serif;
+    font-weight: 400;
+    margin: 0 0 .6rem;
+  }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  h3 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+  p, ul { margin: .65rem 0; }
+  ul { padding-left: 1.3rem; }
+  li + li { margin-top: .25rem; }
+  a { color: var(--indigo); }
+  .calendar { margin-left: auto; }
+  .intro { padding: 0 0 1.6rem; border-bottom: 1px solid var(--line-strong); }
+  .intro nav, .sources { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; }
+  .intro nav { margin-top: 1rem; }
+  .sources { font-size: .85rem; margin-top: 1rem; }
+  section { margin-top: 2.5rem; }
+  section, article { scroll-margin-top: 4.5rem; }
+  .comparison { overflow-x: auto; }
+  .comparison-hint { display: none; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper-raised);
+    font-size: .9rem;
+  }
+  .arrival-table { min-width: 41rem; }
+  th, td {
+    vertical-align: top;
+    text-align: left;
+    padding: .7rem .8rem;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  thead th { background: var(--indigo-wash); color: var(--indigo-deep); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody th { font-weight: 500; }
+  small { display: block; color: var(--ink-soft); margin-top: .2rem; }
+  .arrival-table :is(th, td):first-child { width: 34%; }
+  .arrival-table :is(th, td):nth-child(2) { width: 23%; }
+  .arrival-table :is(th, td):nth-child(3) { width: 17%; }
+  .button {
+    display: inline-block;
+    padding: .45rem .75rem;
+    border: 1px solid var(--indigo);
+    border-radius: .25rem;
+    font-weight: 650;
+  }
+  .travel-food { padding: .65rem .8rem; background: var(--paper-raised); }
+  summary { cursor: pointer; color: var(--indigo); font-weight: 650; }
+  .day-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: .35rem;
+    margin: 1.2rem 0;
+  }
+  .day-links a { padding: .45rem .7rem; border: 1px solid var(--line-strong); border-radius: .3rem; text-decoration: none; }
+  .day-links a:hover, .day-links a:focus-visible { background: var(--indigo-wash); text-decoration: underline; }
+  .day-links time { display: block; font-size: .75rem; color: var(--ink-soft); }
+  article {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--indigo);
+    border-radius: .35rem;
+    padding: clamp(.65rem, 2vw, 1.25rem);
+    margin: 1rem 0;
+  }
+  .shrine { color: var(--shu); font-size: .85rem; }
+  .meal-table { margin-top: .8rem; }
+  .meal-table :is(th, td):first-child { width: 20%; }
+  .meal-table :is(th, td):last-child { width: 33%; }
+  @media (max-width: 35rem) {
+    .meal-table { font-size: .8rem; }
+    .meal-table :is(th, td) { padding: .45rem .28rem; }
+  }
+  @media (max-width: 45rem) {
+    .comparison-hint { display: block; font-size: .85rem; color: var(--ink-soft); }
+  }
+  @media print {
+    .site-nav, nav { display: none; }
+    main { padding: 0; }
+    .arrival-table { min-width: 0; }
+    article { break-inside: avoid; }
+  }
+</style>

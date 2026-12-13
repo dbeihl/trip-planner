@@ -3,9 +3,7 @@
 // URLs stay relative (japan-trip-planner.html, etc.) so links resolve
 // under the /trip-planner base on GitHub Pages exactly as before.
 //
-// The trip cards are generated from each data module's meta.hub — adding a
-// trip = data module + 3-line page; the card appears here automatically.
-const modules = import.meta.glob("../data/*.js", { eager: true });
+const modules = import.meta.glob(["../data/*.js", "../data/drafts/*.js"], { eager: true });
 const trips = Object.entries(modules)
   .map(([path, mod]) => {
     const slug = path.split("/").pop().replace(/\.js$/, "");
@@ -254,10 +252,9 @@ const trips = Object.entries(modules)
       </p>
       <h1>Pick a destination, get a plan.</h1>
       <p class="lede">
-        Each planner lets you choose your own flights, lodging tier, and pace —
-        the budget and a day-by-day itinerary rebuild from your picks, ready to
-        print or export. Everything is a researched planning estimate; verify
-        live before booking.
+        Draft trips give you dates, routes and places to review. In full planners,
+        you can adjust flights, lodging and pace and export the budget or itinerary.
+        Verify prices and availability before booking.
       </p>
 
       <p class="calendar-link">

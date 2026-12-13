@@ -6,7 +6,7 @@ Guidance for AI assistants working in this repository.
 
 A **"pick a destination → get a planner"** tool, live at `https://dbeihl.github.io/trip-planner/`. This repo is now the canonical home of the live Japan trip — Davao → Osaka → Tokyo, Kyoto and Nara as day trips out of Osaka, Oct 24 – Nov 8 2026 (a family week near Davao, then in through Kansai and out of Haneda) — as well as the engine-generalization effort; `src/data/japan.js` isn't a frozen reference dataset seeded from elsewhere, it IS that trip, and the validator + unit tests + e2e are the regression gates now. The private `japan-travel` repo it was originally ported from was archived 2026-08-07 after its Osaka restructure merged there (`japan-travel`#12). The generalization design is in `GENERALIZATION-PLAN.md`; work is tracked in Issues.
 
-The public `dbeihl/japan-itinerary` Pages repo (`https://dbeihl.github.io/japan-itinerary`) still serves `japan-travel`'s final deploy as the shareable link for the trip and has no auto-update path from here — pushing to it is a manual, ask-David-first act, never a side effect of work in this repo.
+The former public `dbeihl/japan-itinerary` repo was archived on December 13, 2026, and its Pages site was removed. Use this repo's trip planner for the 2026 record and the 2027 draft.
 
 ## Architecture (post-Astro migration)
 
@@ -19,6 +19,7 @@ The site is an **Astro project**: one shared engine + per-trip data modules, bui
 - `src/data/<trip>.js` — one plain-data module per trip (default-exports the full `TRIP` object: `meta/flights/hotels/transport/activities/routeDetail?/itinPool/itinDepart/visaPlan`). **Adding a trip = adding a data module + a 3-line page.**
 - Leg model: `routeDetail` now renders for any leg id present in `TRIP.routeDetail`, not a hardcoded set; side-trip legs (no `from`/`to`, no `role` — e.g. a day trip out of the last base) render after the route's last stop.
 - `src/pages/<trip>-trip-planner.astro` — 3 lines: import data, import Planner, render. `src/pages/index.astro` is the hub.
+- `src/data/drafts/` holds trip data for review pages without a budget ledger. The hub and calendar discover those drafts alongside the full planners.
 - `astro.config.mjs` — `site: 'https://dbeihl.github.io'`, `base: '/trip-planner'`, `build: { format: 'file' }` (preserves the `<name>-trip-planner.html` URLs).
 - `.github/workflows/deploy-astro.yml` — builds and deploys `dist/` to GitHub Pages via Actions on push to `main`.
 - Build: `npx astro build`; local preview needs the `/trip-planner` base path.
@@ -54,3 +55,10 @@ Separate the trip-agnostic **engine** from the trip-specific **data**, then gene
 
 - Default branch: `main`. Branch per change; never commit straight to `main`. Push with `git push -u origin <branch>`, then open a PR against `main`.
 - This is a **personal** repo (`dbeihl/trip-planner`, personal GitHub account, SSH `github-personal`). Use the `dbeihl` gh account here (`gh auth switch --user dbeihl`).
+
+## Maintaining this file
+
+Keep this file for knowledge useful to almost every future agent session in this project.
+Do not repeat what the codebase already shows; point to the authoritative file or command instead.
+Prefer rewriting or pruning existing entries over appending new ones.
+When updating this file, preserve this bar for all agents and keep entries concise.

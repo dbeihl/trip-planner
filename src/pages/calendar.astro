@@ -6,6 +6,7 @@
 // slug → presentation (emoji, short label, planner href).
 const REGISTRY = {
   japan: { emoji: "🗼", label: "Japan", href: "japan-trip-planner.html" },
+  "japan-2027": { emoji: "🌸", label: "Japan 2027", href: "japan-2027-trip-planner.html" },
   yellowstone: { emoji: "🏔️", label: "Yellowstone & Grand Teton", href: "yellowstone-trip-planner.html" },
   sw: { emoji: "🏜️", label: "Southwest Parks", href: "sw-trip-planner.html" },
   italy: { emoji: "🏛️", label: "Italy by Rail", href: "italy-trip-planner.html" },
@@ -33,6 +34,7 @@ const FALLBACK_GROUP = { label: "Unassigned", members: "", color: "#26456b" };
 // just David & Suzanne; the rest are Mike & Sherry's trips.
 const TRIP_GROUP = {
   japan: "all",
+  "japan-2027": "couple",
   seoul: "all",
   thailand: "couple",
   yellowstone: "parents",
@@ -49,7 +51,7 @@ const TRIP_GROUP = {
 // trip appears here without editing this file. REGISTRY/TRIP_GROUP above only
 // add presentation and fall back gracefully for any slug they don't list.
 const MODULES = Object.fromEntries(
-  Object.entries(import.meta.glob("../data/*.js", { eager: true })).map(
+  Object.entries(import.meta.glob(["../data/*.js", "../data/drafts/*.js"], { eager: true })).map(
     ([path, mod]) => [path.split("/").pop().replace(/\.js$/, ""), mod.default],
   ),
 );
@@ -485,7 +487,7 @@ function fmtRange(arrive, depart) {
               <li>
                 <a class="legend-item" href={t.href} data-testid="calendar-legend-item" data-group={t.group}>
                   <span class="swatch" style={`background:${t.color}`}></span>
-                  <span class="legend-name"><span class="legend-emoji">{t.emoji}</span>{t.label}</span>
+                  <span class="legend-name"><span class="legend-emoji" aria-hidden="true">{t.emoji}</span><span>{t.label}</span></span>
                   <span class="legend-who">{t.groupLabel}</span>
                   <span class="legend-dates">{fmtRange(t.arrive, t.depart)}</span>
                 </a>
