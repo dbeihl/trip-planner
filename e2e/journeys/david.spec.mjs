@@ -57,14 +57,14 @@ test.describe("David — Japan trip", () => {
     await expect(mine.locator(".origin-select option:checked")).toHaveText(
       "From the USA — David (IND → Davao, home from Haneda)",
     );
-    await expect(mine).toContainText("ZCZ3LH");
-    await expect(mine).toContainText("JLKKOB");
+    await expect(mine).toContainText("IND to SEA to MNL to DVO");
+    await expect(mine).toContainText("Premium Select");
     await expect(mine).toContainText("DL120");
     await expect(mine).toContainText("5:20 PM");
     await expect(mine).toContainText("DL1456");
     await expect(mine).toContainText("5:55 PM");
-    await expect(page.locator("#osakaTiers")).toContainText("10472SG207787");
-    await expect(page.locator("#tokyoTiers")).toContainText("72079274902358");
+    await expect(page.locator("#osakaTiers")).toContainText("One-Bedroom Double");
+    await expect(page.locator("#tokyoTiers")).toContainText("Check-in 3 PM");
     await expect(page.locator("#tokyoTiers")).toContainText("Tokyu Stay Shibuya Shin-Minamiguchi");
   });
 
@@ -83,7 +83,7 @@ test.describe("David — Japan trip", () => {
 
     const nov6 = dayOn(page, "Nov 6");
     await expect(nov6).toContainText("Shibuya Sky");
-    await expect(nov6).toContainText("YNP871804");
+    await expect(nov6).toContainText("Booked on Klook");
     await expect(nov6).toContainText("10:00 AM");
     await expect(nov6).toContainText("Meiji Jingu");
     await expect(nov6).toContainText("Pokemon Center");

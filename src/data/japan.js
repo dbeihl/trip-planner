@@ -17,7 +17,7 @@ export default {
     dates: { arrive: "2026-10-24", depart: "2026-11-08", nights: 15 },
     travelers: {
       count: 2,
-      note: "2 adults. David flies IND to Davao on Oct 22 (PAL, confirmation ZCZ3LH, lands Oct 24). Both fly DVO to KIX on Nov 1 (Cebu Pacific, confirmation ORF2PR) and home separately from Haneda on Nov 8 (David, Delta, confirmation JLKKOB; Suzanne, PAL, confirmation ZZ3HQY).",
+      note: "2 adults. David flies IND to Davao on Oct 22 (PAL, lands Oct 24). Both fly DVO to KIX on Nov 1 (Cebu Pacific) and home separately from Haneda on Nov 8. David flies Delta and Suzanne flies PAL.",
     },
     currency: "USD",
     reference: {
@@ -37,21 +37,21 @@ export default {
         'Oct 24 → Nov 8, 2026 · <span class="traveler-count-lbl">2</span> travelers · self-booked (DIY)',
       planTitle: "Davao &amp; Japan Trip Cost Ledger",
       planSub:
-        "Pick a hotel tier per stop and a transport mode per leg. Transport fares are live-researched, every airfare is a real quote or a booked ticket, and the Osaka hotel was re-quoted for the actual dates on 2026-08-09. The Tokyo stay is the booked Tokyu Stay Shibuya Shin-Minamiguchi (Nov 5 to 8, Expedia itinerary 72079274902358). Its nightly rate is not in the ledger yet. The total updates as you go.",
+        "Pick a hotel tier per stop and a transport mode per leg. Transport fares are live-researched, every airfare is a real quote or a booked ticket, and the Osaka hotel was re-quoted for the actual dates on 2026-08-09. The Tokyo stay is Tokyu Stay Shibuya Shin-Minamiguchi, booked through Expedia for Nov 5 to 8. Its nightly rate is not in the ledger yet. The total updates as you go.",
       flightsTitle: "Getting there: International flights",
       flightsIntro:
-        "David flies IND to Davao (out Oct 22, PAL confirmation ZCZ3LH, in Oct 24). Suzanne is already home in Davao. The two of you fly DVO to KIX together on Nov 1 (Cebu Pacific, confirmation ORF2PR). That leg is booked and priced as a transport leg below, not here. You fly home separately from Haneda on Nov 8: David on Delta (confirmation JLKKOB), Suzanne on PAL (confirmation ZZ3HQY). Pick a routing for each. Fares fold into the grand total.",
+        "David flies IND to Davao (out Oct 22, on PAL, in Oct 24). Suzanne is already home in Davao. The two of you fly DVO to KIX together on Nov 1 (Cebu Pacific). That leg is booked and priced as a transport leg below, not here. You fly home separately from Haneda on Nov 8: David on Delta, Suzanne on PAL. Pick a routing for each. Fares fold into the grand total.",
       itinTitle: "Osaka &amp; Tokyo: seven nights in Japan",
       itinDek:
         "The Philippine week is family time in Malita and is not planned here. It appears only so the dates and the costs line up. Japan is the trip: four nights based in Namba, with Osaka's kitchen at the door and day trips out to Kyoto, Nara, and Minoh, then the Nozomi up to Tokyo for three nights in Shibuya. One base, one move, no packing and repacking.",
       finePrint: [
-        "Citadines Namba Osaka is booked: confirmation 10472SG207787, One-Bedroom Double, check-in Nov 1 at 3 PM, check-out Nov 5 at 11 AM. The ledger still uses the 2026-08-09 Booking.com re-quote of $197/night (Deluxe Twin, Nov 1 to 6, $984 for those 5 nights). That quote is not a receipt for the confirmed reservation. Tokyu Stay Shibuya Shin-Minamiguchi is booked for Nov 5 to 8 (Expedia itinerary 72079274902358) and has no sourced nightly rate, so the Tokyo lodging line is $0 until one is entered. That $0 is a placeholder, not a free room. Alternatives marked \"NOT re-quoted\" still carry their old figures and will move.",
-        "Nozomi 80 (Shin-Osaka 8:45 AM, platform 27, to Tokyo 11:15 AM, Green Car 9, seats 2-C and 2-D, Klook order 5591827293) is booked. The $190 line is the previously researched ordinary reserved-seat fare (¥14,720 per person), not the Green Car price. The Nara and Kyoto private tour is booked on Klook. The confirmation is in Suzanne's email, forwarded to David. Its price is not in the ledger, so that line is $0 until a figure is entered. Shibuya Sky is booked (Klook YNP871804, Nov 6 at 10:00 AM, US$35.98 for 2) and that price is in the total.",
+        "Citadines Namba Osaka is booked in a One-Bedroom Double. Check-in is Nov 1 at 3 PM, check-out Nov 5 at 11 AM. The ledger still uses the 2026-08-09 Booking.com re-quote of $197/night (Deluxe Twin, Nov 1 to 6, $984 for those 5 nights). That quote is not a receipt for the confirmed reservation. Tokyu Stay Shibuya Shin-Minamiguchi is booked through Expedia for Nov 5 to 8 and has no sourced nightly rate, so the Tokyo lodging line is $0 until one is entered. That $0 is a placeholder, not a free room. Alternatives marked \"NOT re-quoted\" still carry their old figures and will move.",
+        "Nozomi 80 (Shin-Osaka 8:45 AM, platform 27, to Tokyo 11:15 AM, Green Car 9, seats 2-C and 2-D) is booked on Klook. The $190 line is the previously researched ordinary reserved-seat fare (¥14,720 per person), not the Green Car price. The Nara and Kyoto private tour is booked on Klook. The confirmation is in Suzanne's email, forwarded to David. Its price is not in the ledger, so that line is $0 until a figure is entered. Shibuya Sky is booked on Klook (Nov 6 at 10:00 AM, US$35.98 for 2) and that price is in the total.",
         "The Philippine week is not costed beyond the airport transfer and the flights. It is family time in Malita, staying with family at no lodging cost. The Davao hotel tiers are rough estimates kept only as a fallback.",
         "Every alternative hotel holds a private double/twin room with its own bathroom and a ≥7.0 guest rating. The floor was 8.0 until 2026-08-09; the sub-8.0 tiers were added deliberately to show what the trip costs at the bottom of the range.",
         "The cheapest Osaka tiers (OKINI, MAIDO) are in Nishinari Ward, Osaka's cheapest district and the reason the rate is $28 rather than $200. It is a working-class area around Shin-Imamiya with a rough reputation and genuinely good transport, 1.3 to 1.4 miles from Namba. Worth looking at a map and recent reviews rather than taking the number at face value.",
         "Japan transport fares are current published prices (JR, Nankai, Keihan, Kintetsu); the taxi-bookend figures on the Osaka → Tokyo leg are estimates, not quotes.",
-        "The DVO to KIX leg is the booked Cebu Pacific ticket, confirmation ORF2PR: ₱12,358 per person, converted at ₱58 = $1. David's IND to DVO ticket is PAL confirmation ZCZ3LH. His Haneda ticket is Delta confirmation JLKKOB. Suzanne's Haneda ticket is PAL confirmation ZZ3HQY. The dollar lines for those three are the earlier researched fares (the Delta home leg was quoted in yen at ¥287,660, converted at ¥155 = $1), not receipt totals.",
+        "The DVO to KIX leg is the booked Cebu Pacific ticket at ₱12,358 per person, converted at ₱58 = $1. David's IND to DVO ticket is on PAL. His Haneda ticket is on Delta. Suzanne's Haneda ticket is on PAL. The dollar lines for those three are the earlier researched fares (the Delta home leg was quoted in yen at ¥287,660, converted at ¥155 = $1), not receipt totals.",
         "Excluded from every total: Japan's ~10% accommodation tax (varies by city/hotel), meals outside included breakfasts, and activity/entrance fees.",
         "The Kensington reference comparison stays ground-only, since that quote also excluded airfare.",
       ],
@@ -70,7 +70,7 @@ export default {
           stops: 2,
           cabin: "PAL out · Premium Select home",
           fare: 3000,
-          note: "Booked. Out Oct 22: PAL, IND to SEA to MNL to DVO, confirmation ZCZ3LH, David only. Home Nov 8: DL120 HND 5:20 PM to MSP 1:25 PM (Premium Select), then DL1456 MSP 3:16 PM to IND 5:55 PM, confirmation JLKKOB. The $3,000 line is the earlier researched fare, not a receipt total.",
+          note: "Booked. Out Oct 22: PAL, IND to SEA to MNL to DVO, David only. Home Nov 8: DL120 HND 5:20 PM to MSP 1:25 PM (Premium Select), then DL1456 MSP 3:16 PM to IND 5:55 PM. The $3,000 line is the earlier researched fare, not a receipt total.",
           current: true,
         },
         {
@@ -103,7 +103,7 @@ export default {
           stops: 1,
           cabin: "Economy",
           fare: 500,
-          note: "Booked. Confirmation ZZ3HQY. Nov 8: PR421 HND T3 3:25 PM to MNL T1 7:45 PM, then PR2825 MNL T2 11:20 PM to DVO 1:10 AM Nov 9. The $500 line is the earlier budget, not a receipt total.",
+          note: "Booked. Nov 8: PR421 HND T3 3:25 PM to MNL T1 7:45 PM, then PR2825 MNL T2 11:20 PM to DVO 1:10 AM Nov 9. The $500 line is the earlier budget, not a receipt total.",
           current: true,
         },
         {
@@ -201,7 +201,7 @@ export default {
           name: "Citadines Namba Osaka",
           rate: 197,
           rating: "9.1",
-          note: "Booked. Confirmation 10472SG207787. One-Bedroom Double. 3-5-25 Nippombashi, Naniwa-ku, Osaka 556-0005. Tel +81 6 6695 7150. Check-in Nov 1 at 3 PM, check-out Nov 5 at 11 AM. The $197/night line is the 2026-08-09 Booking.com re-quote for a Deluxe Twin over Nov 1 to 6 ($984 for those 5 nights). It is not a receipt for this reservation.",
+          note: "Booked. One-Bedroom Double. 3-5-25 Nippombashi, Naniwa-ku, Osaka 556-0005. Tel +81 6 6695 7150. Check-in Nov 1 at 3 PM, check-out Nov 5 at 11 AM. The $197/night line is the 2026-08-09 Booking.com re-quote for a Deluxe Twin over Nov 1 to 6 ($984 for those 5 nights). It is not a receipt for this reservation.",
           current: true,
         },
         {
@@ -253,7 +253,7 @@ export default {
           rating: "n/a",
           // rate 0 + unpriced: no sourced quote. Not a free stay.
           unpriced: true,
-          note: "Booked. Expedia itinerary 72079274902358. Nov 5 to 8. 3-26-21 Shibuya, Shibuya-ku, Tokyo 150-0002. Tel +81 3 5466 0109. Check-in 3 PM. No nightly rate in the trip notes, so this line is $0 and is not in the total. That $0 is a placeholder, not a free room.",
+          note: "Booked through Expedia for Nov 5 to 8. 3-26-21 Shibuya, Shibuya-ku, Tokyo 150-0002. Tel +81 3 5466 0109. Check-in 3 PM. No nightly rate in the trip notes, so this line is $0 and is not in the total. That $0 is a placeholder, not a free room.",
           current: true,
         },
         {
@@ -323,7 +323,7 @@ export default {
         from: "davao",
         to: "osaka",
         routeName: "Davao → <strong>Osaka</strong>",
-        note: "(Cebu Pacific confirmation ORF2PR. 5J 966 DVO 7:05 AM to MNL T3 9:05 AM, seats 23C and 23D. 5J 828 MNL T3 1:10 PM to KIX T1 6:20 PM, seats 45G and 45H. Booked at ₱12,358 per person, both adults <b>$426</b>, plus the Nankai into Namba, <b>$18</b> fixed)",
+        note: "(Booked on Cebu Pacific. 5J 966 DVO 7:05 AM to MNL T3 9:05 AM, seats 23C and 23D. 5J 828 MNL T3 1:10 PM to KIX T1 6:20 PM, seats 45G and 45H. Booked at ₱12,358 per person, both adults <b>$426</b>, plus the Nankai into Namba, <b>$18</b> fixed)",
         toggles: [],
         routeDetail: true,
         flat: { cost: 426, scale: "person" }, // booked DVO→KIX, 2-adult total: ₱12,358 pp at ₱58 = $1
@@ -335,7 +335,7 @@ export default {
         to: "tokyo",
         routeName:
           "Osaka → <strong>Tokyo</strong>, Nozomi 80, platform 27, 8:45 AM to 11:15 AM, Green Car 9, booked",
-        note: "(Klook order 5591827293. Green Car 9, seats 2-C and 2-D. The <b>$190</b> line is the researched ordinary reserved seat, ¥14,720 per person, not the Green Car price, which is not in the trip notes. Bookend fares were quoted for a Shimbashi hotel and are not re-quoted for Shibuya.)",
+        note: "(Booked on Klook in Green Car 9, seats 2-C and 2-D. The <b>$190</b> line is the researched ordinary reserved seat, ¥14,720 per person, not the Green Car price, which is not in the trip notes. Bookend fares were quoted for a Shimbashi hotel and are not re-quoted for Shibuya.)",
         toggles: ["mode"],
         routeDetail: true,
         ctrlPrefix: "ot",
@@ -446,11 +446,11 @@ export default {
         title: "Shibuya Sky",
         options: [
           {
-            name: "Klook YNP871804, 10:00 AM entry for 2",
+            name: "Klook, 10:00 AM entry for 2",
             cost: 35.98,
             booked: true,
             current: true,
-            note: "Booked on Klook Oct 24. Reference YNP871804. Nov 6, 10:00 AM entry for 2 adults, US$35.98, including a free Japan eSIM (NNF122783). Be at 14F within 20 minutes of the entry time, with passports. Free cancellation until 11:59 PM on Nov 5.",
+            note: "Booked on Klook Oct 24. Nov 6, 10:00 AM entry for 2 adults, US$35.98, including a free Japan eSIM. Be at 14F within 20 minutes of the entry time, with passports. Free cancellation until 11:59 PM on Nov 5.",
           },
         ],
       },
@@ -464,32 +464,32 @@ export default {
         "~2.5–3 hrs south by road to Malita",
       ],
       total: "~3 hrs",
-      note: "David lands Oct 24 after departing IND on Oct 22 (PAL confirmation ZCZ3LH). The dateline eats a day on top of the flights.",
+      note: "David flies PAL from IND on Oct 22 and lands Oct 24. The dateline eats a day on top of the flights.",
     },
     "d-o": {
       label: "Davao (DVO) → Kansai (KIX) → Namba, booked, Nov 1",
       steps: [
-        "5J 966: DVO 7:05 AM to MNL Terminal 3 9:05 AM. Seats 23C and 23D. Cebu Pacific, confirmation ORF2PR.",
+        "5J 966: DVO 7:05 AM to MNL Terminal 3 9:05 AM. Seats 23C and 23D. Cebu Pacific.",
         "Layover at Manila Terminal 3.",
         "5J 828: MNL Terminal 3 1:10 PM to KIX Terminal 1 6:20 PM. Seats 45G and 45H.",
         "Immigration and customs at KIX.",
         "About 40 minutes: Nankai from Kansai Airport station to Namba.",
       ],
       total: "DVO 7:05 AM to KIX 6:20 PM, then the Nankai to Namba.",
-      note: "Booked together, confirmation ORF2PR. Both legs use Manila Terminal 3. Have Visit Japan Web done before you land.",
+      note: "Booked together. Both legs use Manila Terminal 3. Have Visit Japan Web done before you land.",
     },
     "o-t": {
       label: "Namba → Shin-Osaka → Tokyo, then Tokyo PC, then Shibuya (Nozomi 80, booked)",
       steps: [
         "Ship the bags before the Nozomi. Leave Citadines by about 7:45 AM. Walk to Namba Station and the Osaka Metro Midosuji Line (red line). Check the walking time from the hotel the night before.",
         "Midosuji Line north toward Shin-Osaka (Senri-Chuo direction). No transfer, about 15 minutes.",
-        "At Shin-Osaka, follow signs to the JR Shinkansen gates, show the Klook tickets (order 5591827293), and go to platform 27 for Nozomi 80 at 8:45 AM. Green Car 9, seats 2-C and 2-D. Arrive Tokyo Station at 11:15 AM.",
+        "At Shin-Osaka, follow signs to the JR Shinkansen gates, show the Klook tickets, and go to platform 27 for Nozomi 80 at 8:45 AM. Green Car 9, seats 2-C and 2-D. Arrive Tokyo Station at 11:15 AM.",
         "Tokyo PC first, since the bags are already shipped. JR Yamanote or Keihin-Tohoku from Tokyo Station to Akihabara, about 4 minutes, then the Electric Town (Denki-gai) exit and a walk of about 2 minutes.",
         "Tokyo PC is on 1F of Tokyo Radio Department Store (東京ラジオデパート), 1-10-11 Sotokanda, Chiyoda-ku, Tokyo 101-0021. Open daily about 11 AM to 7 PM. Tel +81 3 6206 4099. <a href=\"https://www.tokyopc.jp/\">tokyopc.jp</a>",
         "After Tokyo PC, JR Yamanote from Akihabara toward Shibuya (outer loop via Tokyo and Shinagawa, or the other way via Ueno and Shinjuku). About 25 to 35 minutes, then a walk of about 5 minutes from the south / new south exit to Tokyu Stay Shibuya Shin-Minamiguchi. Check-in is 3 PM.",
       ],
       total: "Leave around 7:45 AM for the 8:45 AM train. Tokyo PC after the 11:15 AM arrival, then the hotel.",
-      note: "Klook order 5591827293. The $190 ledger fare is the researched ordinary reserved seat (¥14,720 per person), not the booked Green Car price, which was not in the trip notes. The local bookend fares were researched for a Shimbashi hotel and have not been re-quoted for Shibuya.",
+      note: "Booked on Klook. The $190 ledger fare is the researched ordinary reserved seat (¥14,720 per person), not the booked Green Car price, which was not in the trip notes. The local bookend fares were researched for a Shimbashi hotel and have not been re-quoted for Shibuya.",
     },
     nara: {
       label: "Namba ⇄ Nara (day trip)",
@@ -522,7 +522,7 @@ export default {
     depart: {
       label: "Shibuya → Haneda Terminal 3",
       steps: [
-        "Aim to be at Haneda Terminal 3 by about 12:30 PM. Suzanne's PR421 leaves at 3:25 PM (confirmation ZZ3HQY). David's DL120 leaves at 5:20 PM (confirmation JLKKOB). Both leave from Terminal 3.",
+        "Aim to be at Haneda Terminal 3 by about 12:30 PM. Suzanne's PR421 leaves at 3:25 PM. David's DL120 leaves at 5:20 PM. Both leave from Terminal 3.",
         "First choice: train via Shinagawa. JR Yamanote Line from Shibuya (outer loop toward Shinagawa) to Shinagawa, about 13 minutes, then the Keikyu Airport Line (airport-bound Limited Express or Airport Express) to Haneda Airport Terminal 3, about 15 minutes. About 40 minutes door to door. Leave the hotel by about 11:15 AM so there is cushion for stairs and crowds at Shinagawa with bags.",
         "Backup: Airport Limousine Bus from Shibuya Mark City (Shibuya Excel Hotel Tokyu), 1,300 yen per adult, no transfer. The 10:20 AM bus is scheduled to reach Terminal 3 at 11:37 AM. The 11:25 AM bus, scheduled to reach Terminal 3 at 12:42 PM, is the later backup. Traffic can stretch the ride to 80 minutes.",
       ],
@@ -545,7 +545,7 @@ export default {
             tag: "Note",
             kind: "soft",
             detail:
-              "Land Oct 24 after departing IND on the 22nd (PAL, confirmation ZCZ3LH). The week here is family time in Malita. It is not planned in this document, and it is not costed beyond the airport run and the flights.",
+              "Land Oct 24 after departing IND on the 22nd (PAL). The week here is family time in Malita. It is not planned in this document, and it is not costed beyond the airport run and the flights.",
           },
         ],
       },
@@ -567,7 +567,7 @@ export default {
               "Settle in, then a convenience-store run. The flight lands in the evening, so this day stays light.",
           },
         ],
-        ask: "5J 828 lands at KIX Terminal 1 at 6:20 PM (seats 45G and 45H, confirmation ORF2PR). Check-in at the Osaka hotel is 3 PM.",
+        ask: "5J 828 lands at KIX Terminal 1 at 6:20 PM (seats 45G and 45H). Check-in at the Osaka hotel is 3 PM.",
       },
       {
         id: "o-city",
@@ -697,7 +697,7 @@ export default {
             kind: "anchor",
             lead: "Shibuya Sky, 10:00 AM.",
             detail:
-              "Booked on Klook, reference YNP871804, 10:00 AM entry for 2. Be at 14F by about 10:00 with passports. Shibuya Scramble Square is above Shibuya Station, a walk of about 5 to 10 minutes from the hotel.",
+              "Booked on Klook, 10:00 AM entry for 2. Be at 14F by about 10:00 with passports. Shibuya Scramble Square is above Shibuya Station, a walk of about 5 to 10 minutes from the hotel.",
           },
           {
             tag: "Anchor",
