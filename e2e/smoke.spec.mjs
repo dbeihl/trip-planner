@@ -73,7 +73,7 @@ for (const slug of ["japan", "yellowstone"]) {
       await expect(rail).toContainText("Tokyo PC");
       await expect(rail).toContainText("Tokyo Radio Department Store");
       await expect(rail).not.toContainText("Harry Potter");
-      await expect(rail).toContainText("YNP871804");
+      await expect(rail).toContainText("Shibuya Sky");
       await expect(rail).toContainText("10:00 AM");
       await expect(rail).not.toContainText("still to book");
       await expect(rail).toContainText("Keikyu");

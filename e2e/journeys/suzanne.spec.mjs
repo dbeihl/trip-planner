@@ -52,12 +52,12 @@ test.describe("Suzanne — Japan trip", () => {
     await expect(mine.locator(".origin-select option:checked")).toHaveText(
       "From the Philippines — Suzanne (already in Davao)",
     );
-    await expect(mine).toContainText("ZZ3HQY");
+    await expect(mine).toContainText("HND T3");
     await expect(mine).toContainText("PR421");
     await expect(mine).toContainText("3:25 PM");
     await expect(mine).toContainText("PR2825");
     await expect(mine).toContainText("1:10 AM");
-    await expect(mine).not.toContainText("JLKKOB");
+    await expect(mine).not.toContainText("DL120");
   });
 
   test("Nov 5 is Tokyo PC, Nov 6 is booked 10 AM Shibuya Sky, Nov 8 trains via Shinagawa", async ({
@@ -71,7 +71,7 @@ test.describe("Suzanne — Japan trip", () => {
     await expect(nov5).not.toContainText("Harry Potter");
 
     const nov6 = dayOn(page, "Nov 6");
-    await expect(nov6).toContainText("YNP871804");
+    await expect(nov6).toContainText("Booked on Klook");
     await expect(nov6).toContainText("10:00 AM");
     await expect(nov6).not.toContainText("still to book");
 
