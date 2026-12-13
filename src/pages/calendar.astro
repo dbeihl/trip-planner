@@ -6,7 +6,7 @@
 // slug → presentation (emoji, short label, planner href).
 const REGISTRY = {
   japan: { emoji: "🗼", label: "Japan", href: "japan-trip-planner.html" },
-  "japan-2027": { emoji: "🌸", label: "Japan 2027", href: "japan-2027-trip-planner.html" },
+  "japan-2027": { emoji: "🌸", label: "Japan 2027", href: "japan-2027-trip-planner.html", groupLabel: "Two travelers" },
   yellowstone: { emoji: "🏔️", label: "Yellowstone & Grand Teton", href: "yellowstone-trip-planner.html" },
   sw: { emoji: "🏜️", label: "Southwest Parks", href: "sw-trip-planner.html" },
   italy: { emoji: "🏛️", label: "Italy by Rail", href: "italy-trip-planner.html" },
@@ -32,7 +32,6 @@ const FALLBACK_GROUP = { label: "Unassigned", members: "", color: "#26456b" };
 
 const TRIP_GROUP = {
   japan: "all",
-  "japan-2027": "couple",
   seoul: "all",
   thailand: "couple",
   yellowstone: "parents",
@@ -68,7 +67,7 @@ const trips = Object.entries(MODULES)
       depart: d.depart,
       nights: d.nights,
       group: TRIP_GROUP[slug] || null,
-      groupLabel: grp.label,
+      groupLabel: meta.groupLabel ?? grp.label,
       groupMembers: grp.members,
       color: grp.color,
     };

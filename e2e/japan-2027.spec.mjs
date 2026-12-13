@@ -122,7 +122,7 @@ test("travel meal cards cover positioning and returns, and arrival outcomes fit 
 test("the 2027 calendar lists the spring Japan trip and opens the draft", async ({ page }) => {
   await page.goto("/trip-planner/calendar.html");
   const entry = page.getByTestId("calendar-legend-item").filter({ hasText: "Japan 2027" });
-  expect((await entry.innerText()).includes("Two travelers")).toBe(true);
+  await expect(entry.getByText(/^Two travelers$/i)).toBeVisible();
   await entry.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Japan 2027");
 });
