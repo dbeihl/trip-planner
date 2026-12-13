@@ -35,6 +35,28 @@ test("the hub opens the 2027 Japan draft with a complete food-first schedule", a
   await expect(page.getByRole("heading", { name: "Tokyo Disneyland" })).toBeVisible();
 });
 
+test("lodging lists both Tokyo hotels for the full 16-night stay", async ({ page }) => {
+  await page.goto("/trip-planner/japan-2027-trip-planner.html");
+  await page.getByRole("link", { name: "Lodging", exact: true }).click();
+
+  const lodging = page.getByRole("region", { name: "Tokyo lodging" });
+  await expect(lodging).toContainText("March 25 to April 10, 2027");
+  await expect(lodging).toContainText("No hotel has been chosen or booked.");
+  await expect(lodging.getByRole("article")).toHaveCount(2);
+
+  const apa = lodging.getByRole("article", { name: "APA Hotel Keikyu Kamata-Ekimae" });
+  await expect(apa).toContainText("16-night total");
+  await expect(apa).toContainText("JPY 391,140");
+
+  const tokyu = lodging.getByRole("article", { name: "Tokyu Stay Takanawa" });
+  await expect(tokyu).toContainText("16-night total");
+  await expect(tokyu).toContainText("JPY 522,040");
+
+  const mapNote = lodging.getByText(/APA map record 722 points to Hotel Japan Shiga/);
+  await expect(mapNote).toBeVisible();
+  await expect(mapNote).toContainText("Shiga Kogen, Nagano");
+});
+
 test.describe("with service workers disabled", () => {
   test.use({ serviceWorkers: "block" });
 
