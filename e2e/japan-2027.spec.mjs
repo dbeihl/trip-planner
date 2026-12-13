@@ -74,6 +74,11 @@ test("the Japan 2027 draft publishes routes and meal cues without flight schedul
   }
   await expect(flightMeals).toContainText("Before departure");
   await expect(flightMeals).toContainText("After landing");
+  const lunch = flightMeals
+    .getByRole("table", { name: "Meals for Arrival at Haneda from the US (A)" })
+    .getByRole("row", { name: /^Lunch\b/ });
+  await expect(lunch).toContainText("During the flight");
+  await expect(lunch).toContainText("Onboard lunch");
 });
 
 test.describe("with service workers disabled", () => {
@@ -102,8 +107,10 @@ test("travel meal cards cover positioning and returns, and arrival outcomes fit 
   const arrivals = page.getByRole("region", { name: "Getting to Haneda" });
   await expect(arrivals.getByRole("article")).toHaveCount(3);
   for (const option of await arrivals.getByRole("article").all()) {
-    for (const label of ["Travel time", "After landing"]) {
-      const bounds = await option.getByText(label, { exact: true }).boundingBox();
+    for (const label of ["Connections", "After landing"]) {
+      const labelText = option.getByText(label, { exact: true });
+      await expect(labelText).toBeVisible();
+      const bounds = await labelText.boundingBox();
       expect(bounds.x).toBeGreaterThanOrEqual(0);
       expect(bounds.x + bounds.width).toBeLessThanOrEqual(390);
     }
@@ -123,6 +130,10 @@ test("the 2027 calendar lists the spring Japan trip and opens the draft", async 
   await page.goto("/trip-planner/calendar.html");
   const entry = page.getByTestId("calendar-legend-item").filter({ hasText: "Japan 2027" });
   await expect(entry.getByText(/^Two travelers$/i)).toBeVisible();
+  const keyGroup = page.locator(".group").filter({ hasText: /^Two travelers$/i });
+  await expect(keyGroup).toBeVisible();
+  const keyColor = await keyGroup.locator(".swatch").evaluate((swatch) => getComputedStyle(swatch).backgroundColor);
+  await expect(entry.locator(".swatch")).toHaveCSS("background-color", keyColor);
   await entry.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Japan 2027");
 });
