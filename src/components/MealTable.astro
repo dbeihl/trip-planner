@@ -12,7 +12,7 @@ const mealLabels = ["Breakfast", "Lunch", "Snack", "Dinner"];
       <tr>
         <th scope="row">{mealLabels[i]}<small>{times[i]}</small></th>
         <td><strong>{meal.name}</strong><small>{meal.hours} · {meal.booking}</small></td>
-        <td>{meal.backup}<small>No reservation</small></td>
+        <td><span data-testid="meal-backup">{meal.backup}</span><small>No reservation</small></td>
       </tr>
     ))}
   </tbody>

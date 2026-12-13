@@ -43,6 +43,7 @@ test.describe("with service workers disabled", () => {
     await context.setOffline(true);
     const sheet = page.getByRole("link", { name: "Download visa itinerary (.xlsx)" });
     const [download] = await Promise.all([page.waitForEvent("download"), sheet.click()]);
+    expect(new URL(download.url()).protocol).toMatch(/^(data|blob):$/);
     expect(download.suggestedFilename()).toBe("japan-2027-visa.xlsx");
     const workbook = await readFile(await download.path());
     expect(workbook.subarray(0, 4)).toEqual(Buffer.from([0x50, 0x4b, 0x03, 0x04]));

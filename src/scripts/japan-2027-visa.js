@@ -1,11 +1,10 @@
-import { days } from "../data/drafts/japan-2027.js";
-import { buildXlsx } from "../scripts/xlsx.js";
+import { buildXlsx } from "./xlsx.js";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC", year: "numeric", month: "long", day: "numeric",
 });
 
-export function GET() {
+export function buildVisaItinerary(days) {
   const cell = (v, s) => ({ v, s });
   const lastDate = days.at(-1).date;
   const rows = [
@@ -24,10 +23,7 @@ export function GET() {
       cell(day.date === lastDate ? "Departure" : "", 3),
     ]),
   ];
-  const workbook = buildXlsx([
+  return buildXlsx([
     { name: "Visa Itinerary", rows, cols: [20, 64, 25, 30], merges: ["A4:D4"] },
   ]);
-  return new Response(workbook, {
-    headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
-  });
 }

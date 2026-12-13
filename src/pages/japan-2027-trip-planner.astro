@@ -1,11 +1,15 @@
 ---
+import { Buffer } from "node:buffer";
 import "../styles/planner.css";
 import MealTable from "../components/MealTable.astro";
 import { arrivals, days, lodging, season, travelDays, travelFood, visa } from "../data/drafts/japan-2027.js";
+import { buildVisaItinerary } from "../scripts/japan-2027-visa.js";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC", weekday: "short", month: "short", day: "numeric",
 });
+const workbook = Buffer.from(buildVisaItinerary(days)).toString("base64");
+const visaDownload = `data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${workbook}`;
 ---
 
 <html lang="en">
@@ -77,7 +81,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
         <p>{visa.timing}</p>
         <p>{visa.duration}</p>
         <p>{visa.draft}</p>
-        <p><a class="button" href="japan-2027-visa.xlsx" download>Download visa itinerary (.xlsx)</a></p>
+        <p><a class="button" href={visaDownload} download="japan-2027-visa.xlsx">Download visa itinerary (.xlsx)</a></p>
         <p class="sources">{visa.sources.map(([label, url]) => <a href={url}>{label}</a>)}</p>
       </section>
 
